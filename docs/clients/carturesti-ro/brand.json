@@ -1,0 +1,163 @@
+{
+  "url": "https://carturesti.ro/",
+  "domain": "carturesti.ro",
+  "slug": "carturesti-ro",
+  "platform": "wordpress",
+  "name": "Cărturești",
+  "description": "Noul cărturești.ro este acum mai prietenos și mai plin de viață. Bine ai venit în punctul de întâlnire pentru iubitorii de cărti, ceai, muzică, dichis.",
+  "contact": {
+    "phone": "0376 448 000",
+    "phone_href": "tel:0376448000",
+    "email": "ecomenzi@carturesti.ro"
+  },
+  "socials": {
+    "facebook": "https://www.facebook.com/CarturestiOnline",
+    "instagram": "https://www.instagram.com/librariile_carturesti",
+    "tiktok": "https://www.tiktok.com/@carturesti_official",
+    "youtube": "https://www.youtube.com/user/CarturestiTube"
+  },
+  "links": {
+    "home": "https://carturesti.ro/",
+    "cart": "https://carturesti.ro/",
+    "terms": "https://carturesti.ro/info/termeni-si-conditii",
+    "privacy": "https://carturesti.ro/info/politica-confidentialitate",
+    "contact": null,
+    "promo": "https://carturesti.ro/offer",
+    "menu": [
+      {
+        "label": "PREȚURI PRIETENOASE",
+        "url": "https://carturesti.ro/offer/raftul-cu-preturi-super-prietenoase-5470",
+        "image_from": "home",
+        "image": "https://web-assets.dc5.ro/v2026.11.34/frontend/061bae9cec9775fc6556ab641a1bdea2/img/scr-01.jpg",
+        "img_w": 800,
+        "img_h": 800
+      },
+      {
+        "label": "MANGA",
+        "url": "https://carturesti.ro/raft/manga-1191097",
+        "image_from": "home"
+      },
+      {
+        "label": "PROMOȚII ȘI SELECȚII",
+        "url": "https://carturesti.ro/offer",
+        "image_from": "home"
+      }
+    ],
+    "cart_found": false
+  },
+  "logo": {
+    "url": "https://web-assets.dc5.ro/v2026.11.34/frontend/061bae9cec9775fc6556ab641a1bdea2/img/logo%20carturesti%20online%202022-01.svg",
+    "source_url": "https://web-assets.dc5.ro/v2026.11.34/frontend/061bae9cec9775fc6556ab641a1bdea2/img/logo%20carturesti%20online%202022-01.svg",
+    "width": 296,
+    "height": 296,
+    "display_width": 96,
+    "found_by": "header",
+    "recolored": false,
+    "light_parts": true
+  },
+  "banner": {
+    "url": "https://media.dc5.ro/banner-images/24790_banner_851e9d34c424.jpg",
+    "source_url": "https://media.dc5.ro/banner-images/24790_banner_851e9d34c424.jpg",
+    "width": 1170,
+    "height": 400
+  },
+  "colors": {
+    "accent": "#71984a",
+    "accent_original": "#71984a",
+    "accent_text": "#ffffff",
+    "dark": "#000000",
+    "light": "#f1f5ed",
+    "muted": "#666666",
+    "candidates": [
+      "#dd2c00",
+      "#ff9e80",
+      "#8bc34a",
+      "#aed581",
+      "#558b2f",
+      "#f4511e"
+    ],
+    "logo_colors": [
+      "#6c9048"
+    ]
+  },
+  "products": [
+    {
+      "name": "Cu toc sau fara",
+      "url": "https://carturesti.ro/carte/cu-toc-sau-fara-4975273204?p=3",
+      "image": "https://product-images.dc5.ro/4975273204-0-240.png",
+      "price": "39,95 lei",
+      "source_image": "https://product-images.dc5.ro/4975273204-0-240.png"
+    },
+    {
+      "name": "Ce ramane din noi",
+      "url": "https://carturesti.ro/carte/ce-ramane-din-noi-5021019316?p=5",
+      "image": "https://product-images.dc5.ro/5021019316-0-240.jpeg",
+      "price": "59,94 lei",
+      "source_image": "https://product-images.dc5.ro/5021019316-0-240.jpeg"
+    },
+    {
+      "name": "Despre memoriile femeii si alti dragoni",
+      "url": "https://carturesti.ro/carte/despre-memoriile-femeii-si-alti-dragoni-2270652835?p=4",
+      "image": "https://product-images.dc5.ro/2270652835-0-240.png",
+      "price": "43,00 lei",
+      "source_image": "https://product-images.dc5.ro/2270652835-0-240.png"
+    },
+    {
+      "name": "Piesa de rezistenta",
+      "url": "https://carturesti.ro/carte/piesa-de-rezistenta-2663018526?p=5",
+      "image": "https://product-images.dc5.ro/2663018526-0-240.jpeg",
+      "price": "48,00 lei",
+      "source_image": "https://product-images.dc5.ro/2663018526-0-240.jpeg"
+    },
+    {
+      "name": "Gene dominante",
+      "url": "https://carturesti.ro/carte/gene-dominante-1962781409?p=2",
+      "image": "https://product-images.dc5.ro/1962781409-0-240.jpeg",
+      "price": "31,00 lei",
+      "source_image": "https://product-images.dc5.ro/1962781409-0-240.jpeg"
+    },
+    {
+      "name": "Resursa",
+      "url": "https://carturesti.ro/carte/resursa-2152332535?p=3",
+      "image": "https://product-images.dc5.ro/2152332535-0-240.jpeg",
+      "price": "37,00 lei",
+      "source_image": "https://product-images.dc5.ro/2152332535-0-240.jpeg"
+    }
+  ],
+  "options": {
+    "discount_code": "",
+    "sender_email": "ecomenzi@carturesti.ro",
+    "sender_name": "Cărturești",
+    "form_type": "popup",
+    "site_type": "auto"
+  },
+  "shop_signals": {
+    "prices": 30,
+    "add_to_cart": 0
+  },
+  "site_type": "ecommerce",
+  "lang_detected": "ro",
+  "warnings": [],
+  "fetch_log": [
+    "403 https://carturesti.ro/Cărturești - Librărie Online - Carte Ceai Muzică Film_files/angular-material.min.css"
+  ],
+  "generated_at": "2026-12-03 09:23 UTC",
+  "texts_default": {
+    "hero_eyebrow": "Bine ai venit",
+    "hero_title": "Bine ai venit în comunitatea Cărturești!",
+    "hero_subtitle": "Ne bucurăm că ți-ai făcut loc pentru noi în inbox.",
+    "intro": "Noul cărturești.ro este acum mai prietenos și mai plin de viață.\n\nAbonații află primii de produsele noi și primesc ofertele înaintea tuturor.",
+    "cta_label": "Intră în magazin",
+    "products_title": "Am ales câteva produse pentru tine",
+    "cards_title": "Ce găsești la noi",
+    "discount_note": "Aplică-l la finalizarea comenzii.",
+    "form_title": "Abonează-te la newsletter",
+    "form_subtitle": "Primește ofertele Cărturești înaintea tuturor.",
+    "news_title": "Descoperă Cărturești",
+    "news_subtitle": "Câteva locuri bune de unde să începi.",
+    "newsletter_title": "Noutăți de la Cărturești",
+    "newsletter_subtitle": "Iată ce am pregătit pentru tine în perioada aceasta."
+  },
+  "texts": {},
+  "logo_shown": null
+}

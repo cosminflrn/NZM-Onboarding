@@ -1,0 +1,130 @@
+{
+  "url": "https://www.cabanova.com/p/ro/",
+  "domain": "cabanova.com",
+  "slug": "cabanova-com",
+  "platform": "necunoscut",
+  "name": "Cabanova",
+  "description": "Creează rapid și ușor un site gratuit folosind interfața simplă",
+  "contact": {
+    "phone": null,
+    "phone_href": null,
+    "email": null
+  },
+  "socials": {},
+  "links": {
+    "home": "https://www.cabanova.com/p/ro/",
+    "cart": "https://www.cabanova.com/",
+    "terms": "https://www.cabanova.com/p/en/terms-of-service.html",
+    "privacy": "https://www.cabanova.com/p/en/privacy-policy.html",
+    "contact": "https://www.cabanova.com/p/en/contact-us.html",
+    "promo": "https://www.cabanova.com/p/ro/profita-acum-de-super-reducerea-de-50.html",
+    "menu": [
+      {
+        "label": "PREȚURI",
+        "url": "https://www.cabanova.com/p/ro/preturi.html",
+        "image_from": "home",
+        "image": "https://www.cabanova.com/p/ro/files/im1i-4fo1wj86l13t-7e65b.jpg",
+        "img_w": 1920,
+        "img_h": 660,
+        "lead": "If you already own a personalized domain and want it to display your Cabanova website, then you must transfer the domain to Cabanova."
+      },
+      {
+        "label": "DOMENII",
+        "url": "https://www.cabanova.com/p/ro/domenii.html",
+        "image_from": "home",
+        "image": "https://www.cabanova.com/p/ro/files/im1i-32fvyp7qr8jj-g3yzo.jpg",
+        "img_w": 1920,
+        "img_h": 720,
+        "lead": "Vă rugăm să rețineți faptul că optând pentru transferul domeniului dvs. de la providerul curent la Cabanova, domeniul va fi mutat complet și reînregistrat la Cabanova."
+      },
+      {
+        "label": "ACTIVARE SSL",
+        "url": "https://www.cabanova.com/p/ro/activare-ssl-21122021.html",
+        "image_from": "home",
+        "image": "https://www.cabanova.com/p/ro/files/im1i-wgpiflduv4u-p7epu.jpg",
+        "img_w": 1920,
+        "img_h": 720
+      }
+    ],
+    "cart_found": false
+  },
+  "logo": {
+    "url": "https://www.cabanova.com/p/en/files/im1h-eosu127f00k-hglb.jpg",
+    "source_url": "https://www.cabanova.com/p/en/files/im1h-eosu127f00k-hglb.jpg",
+    "width": 152,
+    "height": 33,
+    "display_width": 200,
+    "found_by": "brandfetch",
+    "recolored": false,
+    "light_parts": false
+  },
+  "banner": {
+    "url": "https://www.cabanova.com/p/en/files/im1h-5knjamvm8kw7-5j8z5.jpg",
+    "source_url": "https://www.cabanova.com/p/en/files/im1h-5knjamvm8kw7-5j8z5.jpg",
+    "width": 1920,
+    "height": 660
+  },
+  "colors": {
+    "accent": "#449ac5",
+    "accent_original": "#50b6e9",
+    "accent_text": "#ffffff",
+    "dark": "#0e2d49",
+    "light": "#eef8fd",
+    "muted": "#6e8192",
+    "candidates": [
+      "#2b6aad",
+      "#5cafeb",
+      "#375066",
+      "#a5bfd2",
+      "#ad6e2b",
+      "#f26b41"
+    ],
+    "logo_colors": [
+      "#3c6ca8"
+    ]
+  },
+  "products": [],
+  "options": {
+    "discount_code": "",
+    "sender_email": "",
+    "sender_name": "Cabanova",
+    "form_type": "popup",
+    "site_type": "auto",
+    "brand_source": "brandfetch"
+  },
+  "shop_signals": {
+    "prices": 2,
+    "add_to_cart": 0
+  },
+  "site_type": "non-ecommerce",
+  "lang_detected": "ro",
+  "warnings": [
+    "Brand preluat din brand fetch NewsMAN (logo, culori, banner, linkuri); produsele și meniul din site.",
+    "Telefon: nu am găsit niciun număr pe site.",
+    "Email: nu am găsit nicio adresă de contact pe site.",
+    "Social media: nu am găsit niciun profil."
+  ],
+  "fetch_log": [
+    "404 https://www.cabanova.com/sitemap.xml",
+    "404 https://www.cabanova.com/sitemap_index.xml"
+  ],
+  "generated_at": "2026-11-27 13:29 UTC",
+  "texts_default": {
+    "hero_eyebrow": "Bine ai venit",
+    "hero_title": "Bine ai venit în comunitatea Cabanova!",
+    "hero_subtitle": "Mulțumim pentru încredere. Ne bucurăm că ești aici.",
+    "intro": "De acum primești noutățile Cabanova direct pe email: idei, sfaturi și tot ce e nou la noi.",
+    "cta_label": "Vizitează site-ul",
+    "products_title": "Am ales câteva produse pentru tine",
+    "cards_title": "Ce găsești la noi",
+    "discount_note": "Aplică-l la finalizarea comenzii.",
+    "form_title": "Abonează-te la newsletter",
+    "form_subtitle": "Primește noutățile Cabanova direct pe email.",
+    "news_title": "Descoperă Cabanova",
+    "news_subtitle": "Am adunat câteva lucruri pe care merită să le vezi.",
+    "newsletter_title": "Noutăți de la Cabanova",
+    "newsletter_subtitle": "Câteva noutăți pe care am vrut să le afli primul."
+  },
+  "texts": {},
+  "logo_shown": "https://www.cabanova.com/p/en/files/im1h-eosu127f00k-hglb.jpg"
+}
