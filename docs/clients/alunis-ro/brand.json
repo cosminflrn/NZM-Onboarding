@@ -1,0 +1,130 @@
+{
+  "url": "https://alunis.ro/",
+  "domain": "alunis.ro",
+  "slug": "alunis-ro",
+  "platform": "wordpress",
+  "name": "Aluniș",
+  "description": "Ascuns între păduri, sate cu tradiții vii și unele dintre cele mai spectaculoase peisaje ale Ținutului Buzăului, Aluniș este mai mult decât un loc de cazare. Este un spațiu creat pentru cei care își doresc să încetinească, să respire și să redescopere bucuria lucrurilor simple.",
+  "contact": {
+    "phone": "+40 736 732 588",
+    "phone_href": "tel:+40736732588",
+    "email": "rezervari@alunis.ro"
+  },
+  "socials": {
+    "facebook": "https://www.facebook.com/AlunisRetreat",
+    "instagram": "https://www.instagram.com/alunis_retreat/?hl=en"
+  },
+  "links": {
+    "home": "https://alunis.ro/",
+    "cart": "https://alunis.ro/",
+    "terms": "https://alunis.ro/termeni-conditii/",
+    "privacy": "https://alunis.ro/politica-gdpr-regulament/",
+    "contact": "https://alunis.ro/contact",
+    "promo": null,
+    "menu": [
+      {
+        "label": "ATELIERE ȘI ACTIVITĂȚI",
+        "url": "https://alunis.ro/ateliere-si-activitati/",
+        "image_from": "home",
+        "image": "https://alunis.ro/wp-content/uploads/2026/10/carusel-homepage-3-1.jpg",
+        "lead": "Adaugă experiențe inedite sejurului tău în natură."
+      },
+      {
+        "label": "DRUMEȚII & ATRACȚII",
+        "url": "https://alunis.ro/drumetii-atractii/",
+        "image_from": "page",
+        "image": "https://alunis.ro/wp-content/uploads/2026/06/Screenshot-2026-06-20-at-19.21.54-1-1-1.png",
+        "lead": "Drumețiile au loc în weekend specificul acestora depinzând de sezon, condiții meteo sau cererea participanților."
+      },
+      {
+        "label": "ECHIPA",
+        "url": "https://alunis.ro/echipa/",
+        "image_from": "home",
+        "image": "https://alunis.ro/wp-content/uploads/2026/10/carusel-home-2-1.jpg",
+        "img_w": 1378,
+        "img_h": 919,
+        "lead": "În spatele fiecărei inițiative frumoase stă o echipă dedicată, pasionată și unită de aceleași valori."
+      }
+    ],
+    "cart_found": false
+  },
+  "logo": {
+    "url": "https://alunis.ro/wp-content/uploads/2026/05/Kit-Identitate-Vizuala-no-background_e-1.avif",
+    "source_url": "https://alunis.ro/wp-content/uploads/2026/05/Kit-Identitate-Vizuala-no-background_e-1.avif",
+    "width": 388,
+    "height": 112,
+    "display_width": 200,
+    "found_by": "brandfetch",
+    "recolored": true,
+    "light_parts": false
+  },
+  "banner": {
+    "url": "https://alunis.ro/wp-content/uploads/2026/10/home-reel-32-1.jpg",
+    "source_url": "https://alunis.ro/wp-content/uploads/2026/10/home-reel-32-1.jpg",
+    "width": 1378,
+    "height": 919
+  },
+  "colors": {
+    "accent": "#9d8668",
+    "accent_original": "#caad86",
+    "accent_text": "#ffffff",
+    "dark": "#221b11",
+    "light": "#faf7f3",
+    "muted": "#7a7670",
+    "candidates": [
+      "#9e7e52",
+      "#d9534f",
+      "#5cb85c",
+      "#5bc0de",
+      "#f0ad4e",
+      "#caad86"
+    ],
+    "logo_colors": [
+      "#e4e4e4"
+    ]
+  },
+  "products": [],
+  "options": {
+    "discount_code": "",
+    "sender_email": "rezervari@alunis.ro",
+    "sender_name": "Aluniș",
+    "form_type": "popup",
+    "site_type": "auto",
+    "brand_source": "brandfetch",
+    "lang": "auto"
+  },
+  "shop_signals": {
+    "prices": 0,
+    "add_to_cart": 0
+  },
+  "site_type": "non-ecommerce",
+  "lang_detected": "ro",
+  "warnings": [
+    "Brand preluat din Brandfetch NewsMAN (logo, culori, banner, linkuri); produsele și meniul din site.",
+    "Logo: logo-ul de pe site e alb; l-am colorat închis ca să se vadă pe fundal alb — verifică."
+  ],
+  "fetch_log": [
+    "404 https://alunis.ro/wp-json/wc/store/v1/products?per_page=40",
+    "404 https://alunis.ro/sitemap.xml",
+    "404 https://alunis.ro/sitemap_index.xml"
+  ],
+  "generated_at": "2026-11-27 10:37 UTC",
+  "texts_default": {
+    "hero_eyebrow": "Bine ai venit",
+    "hero_title": "Bine ai venit în comunitatea Aluniș!",
+    "hero_subtitle": "Mulțumim pentru încredere. Ne bucurăm că ești aici.",
+    "intro": "Ascuns între păduri, sate cu tradiții vii și unele dintre cele mai spectaculoase peisaje ale Ținutului Buzăului, Aluniș este mai mult decât un loc de cazare.\n\nVei afla primul ce e nou la Aluniș, plus sfaturi și informații alese pentru tine.",
+    "cta_label": "Vizitează site-ul",
+    "products_title": "Am ales câteva produse pentru tine",
+    "cards_title": "Ce găsești la noi",
+    "discount_note": "Aplică-l la finalizarea comenzii.",
+    "form_title": "Abonează-te la newsletter",
+    "form_subtitle": "Află primul ce e nou la Aluniș.",
+    "news_title": "Descoperă Aluniș",
+    "news_subtitle": "Câteva locuri bune de unde să începi.",
+    "newsletter_title": "Noutăți de la Aluniș",
+    "newsletter_subtitle": "Pe scurt, tot ce e nou la noi în ultima vreme."
+  },
+  "texts": {},
+  "logo_shown": "https://images.weserv.nl/?url=https%3A%2F%2Falunis.ro%2Fwp-content%2Fuploads%2F2026%2F05%2FKit-Identitate-Vizuala-no-background_e-1.avif&trim=10&w=600&output=png&filt=negate"
+}

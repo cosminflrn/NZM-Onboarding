@@ -1,0 +1,184 @@
+name: Onboarding
+run-name: "${{ github.event_name != 'workflow_dispatch' && 'Regenerare după editare' || inputs.delete != '' && format('Ștergere {0} [{1}]', inputs.delete, inputs.rid) || format('Generare {0} [{1}]', inputs.url, inputs.rid) }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Link site (gol când doar ștergi clienți)
+        required: false
+      name:
+        description: Nume brand (opțional)
+        required: false
+      discount:
+        description: Cod discount (opțional)
+        required: false
+      sender_email:
+        description: Email expeditor (opțional)
+        required: false
+      form_type:
+        description: Formular (popup / embed)
+        required: false
+        default: popup
+      site_type:
+        description: Tip site (auto / ecommerce / non-ecommerce)
+        required: false
+        default: auto
+      lang:
+        description: Limba (auto / ro / en)
+        required: false
+        default: auto
+      delete:
+        description: Clienți de șters din istoric (slug1,slug2)
+        required: false
+      rid:
+        description: ID cerere (pus de pagină)
+        required: false
+      bundle:
+        description: Pagini preluate din browser (inbox/<id>.json, pus de pagină)
+        required: false
+      bundle_key:
+        description: Cheie de unică folosință pentru pagina preluată (pusă de pagină, nu se afișează)
+        required: false
+      brandfetch:
+        description: Rezultat brand fetch NewsMAN (inbox/bf-<id>.json, pus de pagină)
+        required: false
+  push:
+    branches: [main]
+    paths:
+      - "docs/clients/*/brand.json"
+      - "templates/**"
+      - "texte/**"
+      - "nzm/generate.py"
+      - "nzm/emails.py"
+      - "nzm/design.py"
+      - "nzm/i18n.py"
+
+permissions:
+  contents: write
+
+# no concurrency group: GitHub keeps only ONE waiting run per group and silently cancels the others,
+# so with several colleagues generating at once some requests were lost. Runs now go in parallel and
+# the save step below merges them (each client has its own folder; the shared index is rebuilt).
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PUBLIC_BASE: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 100
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalare
+        run: |
+          sudo apt-get install -y --no-install-recommends librsvg2-bin >/dev/null 2>&1 || true
+          pip install -r requirements.txt
+
+      - name: Citire site și generare fișiere
+        id: gen
+        if: github.event_name == 'workflow_dispatch' && inputs.delete == ''
+        # a site we cannot read is shown in the app, not as a failed run (so GitHub sends no failure e-mail)
+        continue-on-error: true
+        env:
+          IN_URL: ${{ inputs.url }}
+          IN_NAME: ${{ inputs.name }}
+          IN_DISCOUNT: ${{ inputs.discount }}
+          IN_SENDER: ${{ inputs.sender_email }}
+          IN_FORM: ${{ inputs.form_type }}
+          IN_SITE: ${{ inputs.site_type }}
+          IN_LANG: ${{ inputs.lang }}
+          IN_BUNDLE: ${{ inputs.bundle }}
+          IN_BF: ${{ inputs.brandfetch }}
+        run: |
+          BF_ARGS=()
+          if [[ "$IN_BF" =~ ^inbox/bf-[A-Za-z0-9_-]{4,64}\.json$ ]]; then
+            # brand fetch NewsMAN answers by webhook (Cloudflare saves it in inbox/): wait for it, up to 4 minutes
+            for i in $(seq 1 48); do
+              [ -f "$IN_BF" ] && break
+              # read just that file from the latest main (no rebase: main's history may have been cleaned meanwhile)
+              sleep 5; git fetch -q origin main 2>/dev/null && git show "origin/main:$IN_BF" > "$IN_BF" 2>/dev/null || rm -f "$IN_BF"
+            done
+            # no answer in time: the brand is read from the site alone (the generation does not fail for it)
+            if [ -f "$IN_BF" ]; then BF_ARGS=(--brandfetch "$IN_BF"); else echo "::notice::brand fetch fără răspuns: brandul se ia doar din site"; fi
+          fi
+          python -m nzm scrape "$IN_URL" --name "$IN_NAME" --discount "$IN_DISCOUNT" \
+            --sender-email "$IN_SENDER" --form-type "${IN_FORM:-popup}" --site-type "${IN_SITE:-auto}" --lang "${IN_LANG:-auto}" \
+            --public-base "$PUBLIC_BASE" --github-output $(
+              [[ "$IN_BUNDLE" =~ ^inbox/[a-z0-9]{4,12}\.json$ && -f "$IN_BUNDLE" ]] && echo --bundle "$IN_BUNDLE") "${BF_ARGS[@]}"
+
+      - name: Ștergere din istoric
+        if: github.event_name == 'workflow_dispatch' && inputs.delete != ''
+        env:
+          IN_DELETE: ${{ inputs.delete }}
+        run: |
+          [[ "$IN_DELETE" =~ ^[a-z0-9,-]+$ ]] || { echo "::error title=Eroare generare::listă invalidă"; exit 1; }
+          python -m nzm delete "$IN_DELETE"
+          echo "::notice title=deleted::$IN_DELETE"
+
+      - name: Regenerare după editare
+        if: github.event_name == 'push'
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          changed=$(git diff --name-only "$BEFORE" HEAD 2>/dev/null || true)
+          if echo "$changed" | grep -qE '^(templates/|texte/|nzm/(generate|emails|design|i18n)\.py)'; then
+            python -m nzm regen-all
+          else
+            for f in $(echo "$changed" | grep -E '^docs/clients/[^/]+/brand.json$'); do
+              [ -f "$f" ] && python -m nzm regen "$f"
+            done
+          fi
+
+      - name: Salvare
+        if: always()
+        env:
+          SLUG: ${{ steps.gen.outputs.slug }}
+          IN_BUNDLE: ${{ inputs.bundle }}
+          IN_BF: ${{ inputs.brandfetch }}
+          GEN_OUTCOME: ${{ steps.gen.outcome }}
+          IN_DELETE: ${{ inputs.delete }}
+        run: |
+          git config user.name "cosminflrn"
+          git config user.email "105228071+cosminflrn@users.noreply.github.com"
+          # the captured page was only needed for this run
+          # (the brand file may have been read from main after checkout, so it may not be tracked here: no error then)
+          if [[ "$IN_BUNDLE" =~ ^inbox/[a-z0-9]{4,12}\.json$ ]]; then git rm -q --ignore-unmatch "$IN_BUNDLE"; rm -f "$IN_BUNDLE"; fi
+          if [[ "$IN_BF" =~ ^inbox/bf-[A-Za-z0-9_-]{4,64}\.json$ ]]; then git rm -q --ignore-unmatch "$IN_BF"; rm -f "$IN_BF"; fi
+          # leftovers of runs that never got to use them: gone after 30 min
+          now=$(date +%s)
+          for f in inbox/*.json; do
+            [ -f "$f" ] || continue
+            t=$(git log -1 --format=%ct -- "$f" 2>/dev/null); t=${t:-$now}
+            if [ $((now - t)) -gt 1800 ]; then git rm -q --ignore-unmatch "$f"; rm -f "$f"; fi
+          done
+          if [ "$GEN_OUTCOME" != "failure" ]; then git add -A docs/clients
+          else git add docs/clients/failed.json docs/clients/index.json 2>/dev/null || true; fi   # the failed attempt is recorded
+          if git diff --cached --quiet; then echo "nimic de salvat"; exit 0; fi
+          MSG="Onboarding: ${SLUG:-regenerare}"; [ -n "$IN_DELETE" ] && MSG="Ștergere din istoric: $IN_DELETE"
+          git commit -q -m "$MSG"
+          OURS=$(git rev-parse HEAD); BASE=$(git rev-parse HEAD~1)
+          # put only what this run changed on top of the latest main, file by file: other runs saved meanwhile stay,
+          # and it works even if the nightly clean-up rewrote main's history in between. Then rebuild the shared list.
+          for i in $(seq 1 8); do
+            git fetch -q origin main
+            git checkout -q -B save origin/main
+            # this run's inbox files, wherever they came from, go too
+            for f in "$IN_BUNDLE" "$IN_BF"; do
+              if [[ "$f" =~ ^inbox/[A-Za-z0-9_-]{4,64}\.json$ ]]; then git rm -q --ignore-unmatch "$f"; fi
+            done
+            git diff --name-only --no-renames --diff-filter=D "$BASE" "$OURS" | while read -r f; do git rm -q --ignore-unmatch -- "$f"; done
+            git diff --name-only --no-renames --diff-filter=d -z "$BASE" "$OURS" | xargs -0 -r git checkout "$OURS" --
+            python -m nzm index && git add -A docs/clients/index.json
+            if git diff --cached --quiet; then echo "nimic nou față de main"; break; fi
+            git commit -q -m "$MSG"
+            git push -q origin save:main && break
+            sleep $((RANDOM % 5 + 3))
+          done
