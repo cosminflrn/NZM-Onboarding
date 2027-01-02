@@ -1,0 +1,1420 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NewsMAN Onboarding</title>
+<link rel="icon" href="favicon.ico">
+<style>
+  :root { --red:#a60400; --ink:#1d1d1f; --muted:#6b6b70; --line:#e6e6ea; --bg:#f6f6f8; --ok:#1a7f37; --run:#9a6700; --err:#b42318; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); }
+  header { background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:20; }
+  .wrap { max-width:1100px; margin:0 auto; padding:0 20px; }
+  header .wrap { display:flex; align-items:center; gap:12px; height:64px; }
+  .brand { display:flex; align-items:center; gap:8px; text-decoration:none; color:inherit; }
+  .brand img { height:28px; width:auto; display:block; }
+  .brand span { font-size:15px; color:var(--muted); }
+  header .right { margin-left:auto; display:flex; gap:8px; align-items:center; font-size:13px; color:var(--muted); }
+  h2 { font-size:17px; margin:36px 0 14px; display:flex; align-items:center; gap:14px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:24px; }
+  form.gen { display:grid; grid-template-columns: 2fr 1fr 1fr 1fr auto; gap:20px 12px; align-items:end; }
+  label, span.label { display:block; font-size:12px; color:var(--muted); margin-bottom:4px; }
+  input, select, textarea { width:100%; padding:9px 11px; border:1px solid var(--line); border-radius:8px; font:inherit; font-size:14px; background:#fff; }
+  textarea { min-height:84px; resize:vertical; }
+  input[type=color] { padding:2px; height:38px; }
+  button, .btn { display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:9px 15px; border-radius:8px; border:1px solid var(--line);
+    background:#fff; color:var(--ink); font:inherit; font-size:14px; cursor:pointer; text-decoration:none; white-space:nowrap; }
+  button:hover { border-color:#cfcfd6; }
+  button.primary { background:var(--red); border-color:var(--red); color:#fff; font-weight:600; }
+  button:disabled { opacity:.5; cursor:default; }
+  /* motion */
+  button, .btn { transition: transform .12s ease, background-color .2s ease, border-color .2s ease, box-shadow .2s ease, opacity .2s ease, color .2s ease; }
+  button:not(:disabled):hover { box-shadow:0 2px 10px rgba(17,17,20,.08); }
+  button:not(:disabled):active { transform:scale(.96); }
+  button.primary:not(:disabled):hover, button.dl:not(:disabled):hover { box-shadow:0 4px 14px rgba(166,4,0,.28); }
+  .seg { position:relative; }
+  .seg button { position:relative; z-index:1; transition:color .25s ease; }
+  .seg .pill { position:absolute; z-index:0; top:3px; bottom:3px; border-radius:999px; background:var(--red);
+    transition:left .3s cubic-bezier(.3,.9,.3,1), width .3s cubic-bezier(.3,.9,.3,1); box-shadow:0 2px 8px rgba(166,4,0,.25); }
+  .seg.ready button.on { background:transparent; }
+  .card { transition: box-shadow .25s ease, border-color .25s ease, transform .25s ease; }
+  .client:hover { box-shadow:0 6px 24px rgba(17,17,20,.07); }
+  .clients.anim .client { animation: rise .35s ease both; }
+  .clients.anim .client:nth-child(2) { animation-delay:.04s; } .clients.anim .client:nth-child(3) { animation-delay:.08s; } .clients.anim .client:nth-child(n+4) { animation-delay:.12s; }
+  @keyframes rise { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+  dialog[open] { animation: pop .25s cubic-bezier(.2,.9,.3,1.15); }
+  dialog::backdrop { background:rgba(17,17,20,.45); animation: fade .25s ease; }
+  dialog.closing { animation: unpop .18s ease forwards; }
+  dialog.closing::backdrop { animation: unfade .18s ease forwards; }
+  @keyframes pop { from { opacity:0; transform:translateY(12px) scale(.97); } to { opacity:1; transform:none; } }
+  @keyframes unpop { to { opacity:0; transform:translateY(8px) scale(.98); } }
+  @keyframes fade { from { opacity:0; } } @keyframes unfade { to { opacity:0; } }
+  dialog .view iframe { animation: fade .3s ease; }
+  input.pick { transition: transform .15s ease; } input.pick:active { transform:scale(.85); }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } }
+  svg.i { width:16px; height:16px; flex:none; }
+  .hint { color:var(--muted); font-size:13px; }
+  .switches { grid-column:1/-1; display:flex; gap:20px 28px; flex-wrap:wrap; }
+  .seg { display:inline-flex; border:1px solid var(--line); border-radius:999px; padding:3px; background:#fafafa; }
+  .seg button { border:0; background:transparent; border-radius:999px; padding:6px 14px; font-size:13px; color:var(--muted); }
+  .seg button.on { background:var(--red); color:#fff; }
+  .search { position:relative; width:240px; font-weight:normal; }
+  .search input { padding-right:34px; }
+  .search button { position:absolute; right:4px; top:50%; transform:translateY(-50%); border:0; padding:4px 8px; color:var(--muted); display:none; }
+  .search.has button { display:inline-flex; }
+  .search kbd.slash { position:absolute; right:10px; top:50%; transform:translateY(-50%); pointer-events:none; font:600 11px ui-monospace, monospace;
+    color:var(--muted); border:1px solid var(--line); border-bottom-width:2px; border-radius:5px; padding:1px 6px; background:#fafafa; }
+  .search.has kbd.slash, .search input:focus ~ kbd.slash { display:none; }
+  @media (hover: none) { .search kbd.slash { display:none; } }
+  /* keep the X in place when pressed (the general press effect would drop it half its height and the click would miss) */
+  .search button, .search button:hover, .search button:focus { background:transparent; box-shadow:none; outline:none; }
+  .search button:not(:disabled):active { transform:translateY(-50%) scale(.9); }
+  .clients { display:grid; gap:14px; }
+  .client { display:grid; grid-template-columns: 20px 120px 1fr 300px; gap:20px; align-items:center; }
+  .client.sel { border-color:var(--red); box-shadow:0 0 0 1px var(--red); }
+  .client { position:relative; }
+  /* name, then always-visible tools: open the site, copy the preview link, delete */
+  .client h3 { display:flex; align-items:center; gap:2px; min-width:0; }
+  .client h3 > a:first-child { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; margin-right:4px; }
+  .client h3 .tools { display:inline-flex; align-items:center; gap:0; flex:none; }
+  .client h3 .tools a, .client h3 .tools button { display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px;
+    padding:0; border:0; border-radius:7px; background:transparent; color:#9a9aa3; box-shadow:none; cursor:pointer; }
+  .client h3 .tools a:hover, .client h3 .tools button:hover { background:#f1f1f4; color:var(--red); text-decoration:none; box-shadow:none; }
+  .client h3 .tools svg.i { width:15px; height:15px; }
+  .client .tools button.done, .client .tools-m button.done, dialog.pv .bar .pvlink.done { opacity:1; color:#1a8f4c; }
+  dialog.pv .bar .pvlink, dialog.pv .bar .pvdl, dialog.pv .bar .pvx { padding:7px 10px; }
+  dialog.pv:focus, dialog.dlg:focus { outline:none; }
+
+  dialog.pv .bar { flex-wrap:nowrap; }
+  dialog.pv .bar > * { flex:none; }
+  /* the tabs scroll on their own; device switch, link, download and close always stay visible */
+  dialog.pv .bar > .tabscroll { position:relative; flex:1 1 auto; min-width:0; display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; }
+  dialog.pv .bar > .tabscroll::-webkit-scrollbar { display:none; }
+  dialog.pv .bar .tabscroll .tab { flex:none; }
+  dialog.pv .bar .tab { padding:8px 13px; }
+
+  dialog.pv .bar .seg.dev button { padding-left:11px; padding-right:11px; }
+  .client .tools-m { display:none; }
+  #edForm p.note { margin:-4px 0 4px; font-size:12px; color:var(--muted); grid-column:1 / -1; }
+  input.pick { width:18px; height:18px; margin:0; accent-color:var(--red); cursor:pointer; }
+  .count { font-size:12px; font-weight:600; color:var(--muted); background:#eef0f3; border-radius:999px; padding:3px 9px; }
+  /* search, selection and filters together in one white panel, like "Client nou" */
+  .histpanel { margin-bottom:18px; }
+  .expiry { white-space:nowrap; } .expiry.warn { color:#a16207; } .expiry.soon { color:var(--red); font-weight:600; }
+  .histbar { display:flex; align-items:center; gap:14px; flex-wrap:wrap; padding-bottom:18px; margin-bottom:18px; border-bottom:1px solid var(--line); }
+  .histtools { display:flex; flex-wrap:wrap; align-items:flex-end; gap:12px 16px; margin:0; font-size:13px; color:var(--muted); }
+  .histtools label { display:flex; flex-direction:column; align-items:flex-start; gap:4px; font-size:12px; margin:0; }
+  .search input:focus { outline:none; border-color:var(--red); box-shadow:0 0 0 3px rgba(166,0,0,.10); }
+  /* one height for every control on the page: fields, Generează, switches, search, filters, buttons (40px; 44px on phones) */
+  form.gen input, #genBtn, .search input, .selbar button, .dd-btn, .client .actions button { height:40px; box-sizing:border-box; }
+  #genBtn, .dd-btn, .selbar button, .client .actions button { padding-top:0; padding-bottom:0; }
+  .switches .seg { height:40px; box-sizing:border-box; align-items:stretch; }
+  .switches .seg button { display:inline-flex; align-items:center; justify-content:center; padding-top:0; padding-bottom:0; }
+  a.bm, label.btn.up { height:36px; box-sizing:border-box; padding-top:0; padding-bottom:0; align-items:center; }
+  .histtools #fReset { display:inline-flex; align-items:center; height:40px; }
+  @media (max-width: 700px) {
+    form.gen input, #genBtn, .search input, .selbar button, .dd-btn { height:42px; font-size:14px !important; }
+    .switches .seg { height:42px; }
+    .client .actions button { height:38px; font-size:13.5px !important; }
+    .histtools #fReset { height:auto; padding:2px 0; }
+  }
+  .histtools select { display:none; }
+  body > main { min-height:calc(100vh - 64px - 140px); }  /* the footer stays at the bottom on short pages */
+  .site-foot { border-top:1px solid var(--line, #e3e5e8); margin-top:40px; background:#fff; font-size:13px; color:var(--muted); }
+  .site-foot .wrap { max-width:1100px; margin:0 auto; padding:22px 20px; display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+  .site-foot .brand img { height:22px; }
+  .site-foot .brand span { font-size:13px; }
+  .site-foot a { color:var(--muted); text-decoration:none; } .site-foot a:hover { color:var(--red); }
+  .site-foot .copy { margin-left:auto; }
+  @media (max-width: 700px) { .site-foot .wrap { gap:10px; padding:20px 14px; } }
+  /* dropdowns: native selects drawn as small animated menus, each option with how many sites it would show */
+  .dd { position:relative; }
+  .dd-btn { display:inline-flex; align-items:center; gap:8px; font:inherit; font-size:13px; color:var(--ink, #111); padding:6px 10px 6px 12px;
+    border:1px solid var(--line, #e3e5e8); border-radius:9px; background:#fff; cursor:pointer; transition:border-color .15s, box-shadow .15s; }
+  .dd-btn:hover { border-color:#c9cdd3; }
+  .dd-btn:focus { outline:none; } .dd-btn:focus-visible { box-shadow:0 0 0 3px rgba(166,0,0,.18); }
+  .dd-btn .chev { width:14px; height:14px; transition:transform .2s ease; opacity:.6; }
+  .dd.open .dd-btn { border-color:var(--red); box-shadow:0 0 0 3px rgba(166,0,0,.10); }
+  .dd.open .dd-btn .chev { transform:rotate(180deg); }
+  .dd-menu { position:absolute; top:calc(100% + 6px); left:0; min-width:100%; z-index:30; background:#fff; border:1px solid var(--line, #e3e5e8);
+    border-radius:12px; box-shadow:0 12px 32px rgba(17,17,17,.12); padding:5px; opacity:0; transform:translateY(-6px) scale(.98);
+    transform-origin:top left; pointer-events:none; transition:opacity .16s ease, transform .18s ease; }
+  .dd.right .dd-menu { left:auto; right:0; transform-origin:top right; }
+  .dd.open .dd-menu { opacity:1; transform:none; pointer-events:auto; }
+  .dd-menu button { display:flex; align-items:center; justify-content:space-between; gap:18px; width:100%; border:0; background:transparent;
+    font:inherit; font-size:13px; color:var(--ink, #111); padding:8px 10px; border-radius:8px; cursor:pointer; white-space:nowrap; text-align:left; }
+  .dd-menu button:hover, .dd-menu button:focus-visible { background:#f4f5f7; outline:none; }
+  .dd-menu button.on { color:var(--red); font-weight:600; }
+  .dd-menu button[disabled] { opacity:.4; cursor:default; background:transparent; }
+  .dd-menu .n { font-size:11px; font-weight:600; color:var(--muted); background:#eef0f3; border-radius:999px; padding:2px 7px; }
+  .histtools .sortl { margin-left:auto; }
+  .histtools [hidden] { display:none !important; }
+  .histtools .link { border:0; background:transparent; color:var(--red); font:inherit; cursor:pointer; padding:0; box-shadow:none; }
+  .histtools .link:disabled { color:var(--muted); opacity:.45; cursor:default; }
+  .count { white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .pager { display:flex; justify-content:center; gap:6px; margin:16px 0 8px; flex-wrap:wrap; }
+  .pager:empty { display:none; }
+  .pager button { min-width:36px; padding:7px 11px; }
+  .pager button.on { background:var(--ink, #111); color:#fff; border-color:var(--ink, #111); }
+  @media (max-width: 700px) {
+    /* phones: a tidy 2 x 2 grid, label above each menu, menus full width */
+    .histtools { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0; }
+    .histtools label { flex-direction:column; align-items:stretch; gap:5px; font-size:12px; font-weight:600; letter-spacing:.02em; }
+    .histtools .sortl { margin-left:0; }
+    .histtools .dd, .histtools .dd-btn { width:100%; }
+    .histtools .dd-btn { justify-content:space-between; padding:0 12px; font-size:14px; }
+    .histtools .dd-menu { min-width:100%; }
+    .histtools .dd-menu button { padding:11px 12px; font-size:14px; }
+    .histtools .dd.right .dd-menu { left:auto; right:0; }
+    .histtools #fReset { grid-column:1 / -1; justify-self:start; padding:2px 0; }
+  }
+  .selbar { display:flex; align-items:center; gap:8px; margin-left:auto; font-size:13px; font-weight:normal; }
+  .selbar #selCount { color:var(--muted); margin-right:4px; white-space:nowrap; }
+  input.pick:disabled { opacity:.35; cursor:not-allowed; }
+  .selbar button { padding:8px 12px; font-size:13px; }
+  .selbar button.dl { background:var(--red); border-color:var(--red); color:#fff; font-weight:600; }
+  dialog.dlg { width:min(420px, 94vw); }
+  dialog.dlg .body { padding:16px; display:grid; gap:8px; }
+  dialog.dlg .body button { justify-content:flex-start; text-align:left; padding:11px 14px; }
+  dialog.dlg .body button small { color:var(--muted); margin-left:auto; font-size:12px; }
+  dialog.dlg .body button.dl { background:var(--red); border-color:var(--red); color:#fff; font-weight:600; justify-content:flex-start; }
+  dialog.dlg .body button.dl small { color:rgba(255,255,255,.8); margin-left:auto; font-weight:400; }
+  dialog.dlg .body .confirm { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  dialog.dlg .body .confirm button { justify-content:center; text-align:center; height:44px; padding-top:0; padding-bottom:0; }
+  .client .logo { width:120px; height:120px; display:flex; align-items:center; justify-content:center; border-radius:10px; padding:10px;
+    border:1px solid var(--line); background-color:#fff; }
+  .client .logo img { max-height:100px; max-width:100px; }
+  .client .logo .wordmark { font:700 17px/1.2 Arial, Helvetica, sans-serif; letter-spacing:.3px; text-align:center; overflow-wrap:anywhere; }
+  .client h3 { margin:0; font-size:16px; } .dom { color:var(--muted); font-size:13px; }
+  .tags { margin-top:8px; display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+  .tag svg.i { width:14px; height:14px; }
+  .tag { display:inline-flex; align-items:center; gap:5px; font-size:12px; padding:3px 9px; border-radius:999px; background:#f0f0f3; color:#3f3f46; }
+  .sw { display:inline-block; width:18px; height:18px; border-radius:50%; border:1px solid rgba(0,0,0,.1); }
+  .status { font-size:12px; padding:3px 9px; border-radius:999px; display:inline-flex; align-items:center; gap:5px; }
+  .status.run { background:#fff4d6; color:var(--run); } .status.ok { background:#e6f6ea; color:var(--ok); } .status.err { background:#fde8e7; color:var(--err); border-radius:10px; line-height:1.45; align-items:flex-start; padding:5px 10px; } .status.err svg.i { flex:none; margin-top:2px; }
+  .status svg.i { width:13px; height:13px; }
+  .status.prog { background:linear-gradient(90deg, #fde3a1 var(--p), #fff4d6 var(--p)); transition:background .4s; }
+  .status.prog b { font-weight:600; font-variant-numeric:tabular-nums; min-width:3.2ch; text-align:right; }
+  .spin { width:12px; height:12px; border:2px solid currentColor; border-right-color:transparent; border-radius:50%; animation:sp .8s linear infinite; }
+  @keyframes sp { to { transform:rotate(360deg); } }
+  .actions { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .actions button { width:100%; padding:9px 10px; font-size:13px; }
+  .actions button.dl { background:var(--red); border-color:var(--red); color:#fff; font-weight:600; }
+  .client h3 a, .client .logo { color:inherit; text-decoration:none; }
+  .client h3 a:hover { text-decoration:underline; }
+  .client.pending { border-style:dashed; }
+  dialog { border:0; border-radius:12px; padding:0; }
+  dialog.pv { width:min(1100px, 96vw); height:92vh; }
+  dialog.ed { width:min(900px, 96vw); max-height:92vh; }
+  dialog .bar { display:flex; gap:6px; padding:10px; border-bottom:1px solid var(--line); flex-wrap:wrap; align-items:center; position:sticky; top:0; background:#fff; z-index:2; }
+  dialog .bar .tab.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  dialog .bar .push { margin-left:auto; }
+
+  dialog .subj { padding:6px 16px; font-size:13px; color:var(--muted); border-bottom:1px solid var(--line); display:flex; align-items:center; gap:6px; min-height:36px; box-sizing:border-box; }
+  dialog .subj b { color:var(--ink, #1d1d1f); font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; }
+  dialog .subj button { flex:none; width:26px; height:26px; padding:0; justify-content:center; border-radius:7px; }
+  dialog .subj button svg.i { width:14px; height:14px; }
+  dialog .view { height:calc(92vh - 100px); overflow:hidden; background:#fff; }
+  dialog .view .phone { width:390px; height:calc(100% - 32px); margin:16px auto; border:10px solid #1d1d21; border-radius:36px;
+    overflow:hidden; box-shadow:0 12px 40px rgba(0,0,0,.25); animation:pop .3s ease; }
+  dialog .view:has(.phone) { background:#ececf0; overscroll-behavior:contain; }
+  dialog.pv[open] { display:flex; flex-direction:column; overscroll-behavior:contain; }
+  dialog.pv .view { flex:1; height:auto !important; min-height:0; }
+  @media (max-width: 700px) {  /* already on a phone: no phone-in-a-phone, no toggle */
+    dialog .bar .seg.dev { display:none; }
+    dialog .view .phone { width:100%; height:100%; margin:0; border:0; border-radius:0; box-shadow:none; }
+    dialog.pv { width:100vw; height:100dvh; max-width:100vw; max-height:100dvh; margin:0; border-radius:0; }
+
+    dialog.pv .bar .tab { flex:none; padding:7px 11px; font-size:13px; }
+
+    dialog.pv .bar .pvdl span, dialog.pv .bar .pvlink span { display:none; }
+
+    /* edit form on a phone: one field per row, buttons under the title */
+    dialog.ed { width:100vw; max-width:100vw; max-height:100dvh; height:100dvh; margin:0; border-radius:0; }
+    dialog.ed .bar #edTitle { width:100%; } dialog.ed .bar .push { display:none; }
+    dialog.ed .bar button { flex:1; }
+    .grid > * { grid-column:1 / -1 !important; }
+    dialog .view { height:calc(100dvh - 92px); }
+  }
+  .seg.dev button { display:inline-flex; align-items:center; gap:5px; } .seg.dev svg.i { width:14px; height:14px; }
+  .grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; padding:16px 18px; }
+  .grid h4 { grid-column:1/-1; margin:10px 0 0; font-size:14px; border-bottom:1px solid var(--line); padding-bottom:4px; }
+  .grid .w2 { grid-column:span 2; } .grid .w4 { grid-column:1/-1; }
+  .setup ol { margin:8px 0; padding-left:20px; } .setup li { margin:4px 0; }
+  code { background:#f0f0f3; padding:1px 5px; border-radius:4px; font-size:13px; }
+  .empty { color:var(--muted); }
+  #login { display:none; position:fixed; inset:0; bottom:-120px; padding-bottom:120px; min-height:100lvh; background:var(--bg); z-index:50; align-items:center; justify-content:center; }
+  /* behind the sign-in nothing of the app shows, not even under the phone browser's see-through toolbar */
+  html.locked body > header, html.locked body > main, html.locked body > footer { visibility:hidden; }
+  .capbar { display:flex; align-items:center; gap:8px; margin-top:12px; padding:9px 12px; border-radius:10px; background:#e6f6ea; color:var(--ok); font-size:13px; animation:rise .3s ease; }
+  .capbar[hidden] { display:none; }
+  .capbar .link { border:0; background:transparent; padding:4px; color:inherit; }
+  .capbar #capText { flex:1; }
+  #genBtn.ready { animation:readyPulse 1.4s ease 2; }
+  @keyframes readyPulse { 0%,100% { box-shadow:0 0 0 0 rgba(166,0,0,0); } 50% { box-shadow:0 0 0 6px rgba(166,0,0,.18); } }
+  .manual { display:grid; gap:14px; font-size:13px; }
+  .manual-intro { margin:0; color:var(--muted); }
+  .bl-actions { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .bl-list { margin:0; padding-left:18px; color:var(--muted); line-height:1.6; font-size:13px; display:grid; gap:4px; }
+  kbd { font:12px/1 ui-monospace, monospace; padding:2px 5px; border:1px solid var(--line); border-bottom-width:2px; border-radius:4px; background:#fafafa; color:var(--ink); }
+  .bl-step { line-height:1.9; } .bl-step > a.bm, .bl-step > label.btn { margin-left:4px; vertical-align:middle; }
+  .seg .sm { display:none; }
+  a.bm { display:inline-flex; align-items:center; gap:7px; padding:6px 12px; border-radius:999px; background:var(--red); color:#fff;
+    text-decoration:none; font-weight:600; cursor:grab; box-shadow:0 2px 10px rgba(166,4,0,.25); }
+  a.bm img { width:16px; height:16px; border-radius:3px; background:#fff; }
+  label.btn.up { display:inline-flex; margin:0; color:var(--ink); font-size:13px; padding:6px 12px; cursor:pointer; }
+  @media (max-width: 900px) {
+    form.gen, .grid { grid-template-columns:minmax(0, 1fr); }
+    .client { grid-template-columns:20px 84px minmax(0, 1fr); gap:12px; } .client > .logo { width:84px; height:64px; padding:6px; }
+    .client .logo img { max-width:72px; max-height:50px; }
+    .client .actions { grid-column:1/-1; }
+  }
+  @media (max-width: 600px) {
+    /* phones: compact card - tick, small logo and name on one row, tags under the name, 2 x 2 actions */
+    .card.client { padding:14px; }
+    .client { grid-template-columns:22px 84px minmax(0, 1fr); gap:12px 12px; align-items:center; }
+    .client > .logo { width:84px; height:84px; padding:6px; border-radius:12px; }
+    .client .logo img { max-width:72px; max-height:64px; } .client .logo .wordmark { font-size:13px; }
+    .client h3 { font-size:15px; }
+    .client .dom .sep { display:none; } .client .dom .expiry { display:block; }
+    /* phones: the name keeps its line; site / link / delete become a row of buttons under the actions */
+    .client h3 .tools { display:none; }
+    .client .tools-m { grid-column:1 / -1; display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-top:-2px; }
+    .client .tools-m a, .client .tools-m button { display:flex; align-items:center; justify-content:center; gap:6px; height:36px; padding:0;
+      border:1px solid var(--line); border-radius:8px; background:#fff; color:#3f3f46; font:inherit; font-size:13px; text-decoration:none; box-shadow:none; }
+    .client .tools-m svg.i { width:15px; height:15px; }
+    .client .tools-m button:last-child:active, .client .tools-m button:last-child:hover { color:var(--red); }
+    .client .dom { font-size:12px; }
+    .client .tags { gap:5px; margin-top:6px; }
+    .client .tag { font-size:11px; padding:2px 8px; }
+    .client .tag .lgw { display:none; }
+    .client .tag .cap { display:inline-block; } .client .tag .cap::first-letter { text-transform:uppercase; }
+    /* the bookmark is a computer thing (drag to the bookmarks bar, Ctrl+S): on phones only a short note */
+    /* manual import needs a computer browser: not shown on phones */
+    .manual-h, .manual { display:none !important; }
+    .client .actions { gap:8px; margin-top:2px; }
+    .client .actions button { padding:0 8px; font-size:14px; }
+
+    .card { padding:18px; }
+    form.gen { gap:14px; }
+    form.gen #genBtn { order:1; margin-top:4px; }   /* phones: Generează comes last, after the choices */
+    .switches { flex-wrap:wrap; gap:16px; } .switches > div { min-width:0; width:100%; }
+    /* the switches take the full width on a phone: every option fits, none runs past the card */
+    .switches .seg { display:flex; width:100%; box-sizing:border-box; }
+    .switches .seg button { flex:1 1 auto; padding:7px 6px; white-space:nowrap; }
+
+  }
+  @media (max-width: 360px) {
+    .client { grid-template-columns:22px 64px minmax(0, 1fr); }
+    .client > .logo { width:64px; height:64px; } .client .logo img { max-width:54px; max-height:48px; }
+  }
+  @media (max-width: 430px) {
+    /* phones: the three site types fit inside the card */
+    .switches .seg button { padding:7px 3px; font-size:12.5px; }
+    .seg .lg { display:none; } .seg .sm { display:inline; }
+    .histbar { gap:10px; padding-bottom:14px; margin-bottom:14px; } .search { flex:1; width:auto; min-width:0; }
+    .selbar { width:100%; margin-left:0; flex-wrap:wrap; }
+    .selbar:not(.has) { display:none !important; }
+    .selbar { display:grid; grid-template-columns:1fr 1fr; }
+    .selbar #selCount { grid-column:1 / -1; }
+    .selbar button { padding:0 8px; font-size:14px; }
+    .selbar #selCount { width:100%; }
+    .selbar button { flex:1 1 0; min-width:0; padding:8px 6px; font-size:12px; white-space:normal; line-height:1.2; }
+    header .wrap { gap:8px; } #who { display:none; } header .right .lbl { display:none; } header .right button { padding:8px 10px; }
+    .wrap { padding:0 14px; }
+  }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="./" title="Reîncarcă"><img src="newsman-logo.png" alt="NewsMAN"><span>Onboarding</span></a>
+  <div class="right"><span id="who"></span><button id="logoutBtn" title="Ieșire" style="display:none"><svg class="i"><use href="#i-logout"/></svg><span class="lbl">Ieșire</span></button><button id="tokBtn" title="Acces"><svg class="i"><use href="#i-key"/></svg>Acces</button></div>
+</div></header>
+
+<main class="wrap">
+  <div id="setup" class="card setup" style="display:none;margin-top:24px">
+    <b>Configurare (o singură dată pe calculator)</b>
+    <ol>
+      <li>Deschide <a id="patLink" target="_blank">crearea unui token GitHub</a> (fine-grained).</li>
+      <li>Nume: <code>NewsMAN Onboarding</code>. La <b>Expiration</b> alege cât vrei (ex. 1 an).</li>
+      <li>La <b>Repository access</b> alege <i>Only select repositories</i> → <code id="repoName"></code>.</li>
+      <li>La <b>Permissions → Repository permissions</b>: <b>Actions: Read and write</b> și <b>Contents: Read and write</b>.</li>
+      <li><b>Generate token</b>, copiază-l și pune-l aici:</li>
+    </ol>
+    <div style="display:flex;gap:8px;max-width:640px"><input id="tok" type="password" placeholder="github_pat_…" autocomplete="off" aria-label="Token GitHub"><button class="primary" id="tokSave">Salvează</button></div>
+  </div>
+
+  <h2>Client nou</h2>
+  <div class="card">
+    <form class="gen" id="gen">
+      <div><label>Link site *</label><input id="url" placeholder="https://magazin.ro" autocomplete="url" required></div>
+      <div><label>Nume brand (opțional)</label><input id="name" placeholder="din site" autocomplete="off"></div>
+      <div><label>Cod discount (opțional)</label><input id="discount" placeholder="ex. BINEAIVENIT10" autocomplete="off"></div>
+      <div><label>Email expeditor (opțional)</label><input id="sender" type="email" placeholder="din site" autocomplete="off"></div>
+      <button class="primary" type="submit" id="genBtn"><svg class="i"><use href="#i-spark"/></svg>Generează</button>
+      <div class="switches">
+        <div><span class="label" id="lb-form_type">Formular</span><div class="seg" data-name="form_type" role="group" aria-labelledby="lb-form_type">
+          <button type="button" data-v="popup" class="on">Pop-up</button><button type="button" data-v="embed">Embed<span class="lg"> (fix în pagină)</span></button></div></div>
+        <div><span class="label" id="lb-site_type">Tip site</span><div class="seg" data-name="site_type" role="group" aria-labelledby="lb-site_type">
+          <button type="button" data-v="auto" class="on"><span class="lg">Detectează automat</span><span class="sm">Automat</span></button><button type="button" data-v="ecommerce">E-commerce</button><button type="button" data-v="non-ecommerce">Non-e-commerce</button></div></div>
+        <div><span class="label" id="lb-lang">Limbă</span><div class="seg" data-name="lang" role="group" aria-labelledby="lb-lang">
+          <button type="button" data-v="auto" class="on">Automat</button><button type="button" data-v="ro">Română</button><button type="button" data-v="en">English</button></div></div>
+      </div>
+    </form>
+    <div class="capbar" id="capBar" hidden>
+      <svg class="i"><use href="#i-check"/></svg><span id="capText"></span>
+      <button type="button" class="link" id="capSave" title="Salvează pagina preluată"><svg class="i"><use href="#i-dl"/></svg></button>
+      <button type="button" class="link" id="capClear" title="Renunță"><svg class="i"><use href="#i-x"/></svg></button>
+    </div>
+  </div>
+
+  <h2 class="manual-h">Import manual</h2>
+  <div class="card manual" id="blockedHelp">
+    <p class="manual-intro">Pentru site-urile care nu se pot citi automat: preia pagina din browserul tău.</p>
+    <div class="bl-actions">
+      <a class="bm" id="bmLink" href="#" onclick="return false" draggable="true"><img src="favicon.ico" alt="">NZM Onboarding</a>
+      <label class="btn up"><input type="file" id="capFile" accept=".html,.htm,.json,text/html,application/json" hidden><svg class="i"><use href="#i-upload"/></svg>Încarcă pagina salvată</label>
+    </div>
+    <ol class="bl-list">
+      <li>Trage <b>NZM Onboarding</b> în bookmark bar (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> dacă nu o vezi). O singură dată, se actualizează singur.</li>
+      <li>Pe site-ul clientului apasă butonul din bookmark bar: pagina vine aici; alegi setările și apeși Generează.</li>
+      <li>Nu merge? Pe site apasă <kbd>Ctrl</kbd>+<kbd>S</kbd> („doar HTML”) și încarcă fișierul.</li>
+    </ol>
+  </div>
+
+  <h2>Istoric</h2>
+  <div class="card histpanel">
+  <div class="histbar">
+    <span class="search" id="searchBox"><input id="filter" placeholder="caută…" autocomplete="off" aria-label="Caută în istoric"><button type="button" id="clearFilter" title="Șterge căutarea"><svg class="i"><use href="#i-x"/></svg></button><kbd class="slash" title="Scurtătură: /">/</kbd></span>
+    <span class="count" id="histCount" title="Clienți afișați / total"></span>
+    <span class="selbar" id="selbar">
+      <span id="selCount">selectează max. 3</span>
+      <button type="button" class="dl" id="dlSel" disabled><svg class="i"><use href="#i-dl"/></svg>Descarcă</button>
+      <button type="button" id="rsSel" disabled><svg class="i"><use href="#i-refresh"/></svg>Recitește</button>
+      <button type="button" id="delSel" disabled title="Șterge clienții selectați"><svg class="i"><use href="#i-trash"/></svg>Șterge</button>
+      <button type="button" id="clrSel" disabled title="Debifează tot"><svg class="i"><use href="#i-x"/></svg>Debifează</button>
+    </span>
+  </div>
+  <div class="histtools">
+    <label>Tip <select id="fType"><option value="">toate</option><option value="ecommerce">E-commerce</option><option value="non-ecommerce">Non-e-commerce</option></select></label>
+    <label>Formular <select id="fForm"><option value="">toate</option><option value="popup">Pop-up</option><option value="embed">Embed</option></select></label>
+    <label>Limbă <select id="fLang"><option value="">toate</option><option value="ro">Română</option><option value="en">English</option></select></label>
+    <label class="sortl">Sortare <select id="fSort"><option value="new">ultima modificare</option><option value="old">cele mai vechi</option><option value="az">nume A–Z</option><option value="za">nume Z–A</option></select></label>
+    <button type="button" class="link" id="fReset" disabled>Șterge filtrele</button>
+  </div>
+  </div>
+  <div class="clients" id="clients"><div class="empty">Se încarcă…</div></div>
+  <div class="pager" id="pager"></div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <a class="brand" href="./" title="Reîncarcă"><img src="newsman-logo.png" alt="NewsMAN"><span>Onboarding</span></a>
+    <a class="copy" href="https://newsman.com" target="_blank" rel="noopener">© <span id="year"></span> NewsMAN</a>
+  </div>
+</footer>
+
+<dialog id="dlg" class="dlg" tabindex="-1">
+  <div class="bar"><b id="dlgTitle"></b><span class="push"></span><button type="button" onclick="$('dlg').close()" title="Închide"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="body" id="dlgBody"></div>
+</dialog>
+
+<div id="login">
+  <form id="loginForm" class="card" style="width:min(380px,92vw);display:grid;gap:12px">
+    <div class="brand" style="justify-self:center;margin:4px 0 8px"><img src="newsman-logo.png" alt="NewsMAN" style="height:30px"><span style="font-size:16px">Onboarding</span></div>
+    <div><label>Utilizator</label><input id="lu" autocomplete="username" required></div>
+    <div><label>Parolă</label><input id="lp" type="password" autocomplete="current-password" required></div>
+    <button class="primary" type="submit">Intră</button>
+    <div id="lerr" style="text-align:center;font-size:13px;color:var(--err)"></div>
+  </form>
+</div>
+
+<dialog id="pv" class="pv" autofocus tabindex="-1">
+  <div class="bar" id="tabs"></div>
+  <div class="subj" id="subj"></div>
+  <div class="view" id="view"></div>
+</dialog>
+
+<dialog id="ed" class="ed">
+  <div class="bar"><b id="edTitle"></b><span class="push"></span>
+    <button onclick="ed.close()">Renunță</button><button class="primary" id="edSave">Salvează și regenerează</button></div>
+  <form id="edForm" class="grid" onsubmit="return false"></form>
+</dialog>
+
+<!-- icons (inline SVG: same look on every OS, unlike emoji) -->
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.3-9.3"/><path d="m16 7 3 3"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 17l.8 2.2L22 20l-2.2.8L19 23l-.8-2.2L16 20l2.2-.8z"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></symbol>
+  <symbol id="i-popup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="7" y="8" width="10" height="8" rx="1.5"/></symbol>
+  <symbol id="i-embed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 8h10M7 12h10"/><rect x="7" y="15" width="10" height="3" rx="1"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-desktop" viewBox="0 0 24 24"><path d="M3 5h18v11H3zM8 20h8M12 16v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM11 18h2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5M14 10a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol><symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+</svg>
+
+<script src="config.js"></script>
+<script src="bee-preview.js"></script>
+<script>
+// =============================================================== config
+const FALLBACK = { owner: "cosminflrn", repo: "NZM-Onboarding" };
+const onPages = location.hostname.endsWith("github.io");
+const OWNER = onPages ? location.hostname.split(".")[0] : FALLBACK.owner;
+const REPO = onPages ? (location.pathname.split("/")[1] || FALLBACK.repo) : FALLBACK.repo;
+const PROXY = (window.NZM_PROXY || "").replace(/\/$/, "");
+const API = `${PROXY ? PROXY + "/gh" : "https://api.github.com"}/repos/${OWNER}/${REPO}`;
+const PUBLIC_BASE = `https://${OWNER}.github.io/${REPO}`;
+const RAW_BASE = `https://raw.githubusercontent.com/${OWNER}/${REPO}/main/docs`;
+const WF = "onboarding.yml";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const icon = (id) => `<svg class="i"><use href="#i-${id}"/></svg>`;
+const slugOf = (u) => { try { return new URL(/^https?:\/\//.test(u) ? u : "https://" + u).host.toLowerCase()
+  .replace(/^www\./, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); } catch { return null; } };
+// images: show fresh files from the repo even before GitHub Pages redeploys
+const fresh = (u) => (u || "").startsWith(PUBLIC_BASE) ? RAW_BASE + u.slice(PUBLIC_BASE.length) : u;
+const fmtDate = (s) => {
+  const m = /^(\d{4})-(\d\d)-(\d\d) (\d\d):(\d\d)/.exec(s || "");
+  if (!m) return s || "";
+  const d = new Date(Date.UTC(+m[1], m[2] - 1, +m[3], +m[4], +m[5]));
+  return d.toLocaleString("ro-RO", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" });
+};
+const FILE_KIND = { formular: "-formular-", automatizare: "-automatizare-", newsletter: "-newsletter-" };
+const fileOf = (c, kind) => (c.files || []).find((f) => f.includes(FILE_KIND[kind]));
+
+$("repoName").textContent = `${OWNER}/${REPO}`;
+$("patLink").href = "https://github.com/settings/personal-access-tokens/new";
+
+// =============================================================== GitHub API (direct with a token, or through the proxy with a password)
+let TOKEN = PROXY ? "proxy" : (localStorage.getItem("nzm_token") || "");
+let AUTH = localStorage.getItem("nzm_auth") || "";
+const b64auth = (u, p) => btoa(unescape(encodeURIComponent(`${u}:${p}`)));
+function showLogin(msg) {
+  $("login").style.display = "flex"; document.documentElement.classList.add("locked");
+  $("lerr").textContent = msg || "";
+  $("lu").focus();
+}
+$("logoutBtn").onclick = () => { localStorage.removeItem("nzm_auth"); AUTH = ""; $("logoutBtn").style.display = "none"; $("who").textContent = ""; showLogin(); };
+$("loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const a = b64auth($("lu").value.trim(), $("lp").value);
+  const r = await fetch(PROXY + "/login", { headers: { "X-NZM-Auth": a } }).catch(() => null);
+  if (r && r.ok) {
+    AUTH = a; localStorage.setItem("nzm_auth", a);
+    $("login").style.display = "none"; $("lp").value = ""; document.documentElement.classList.remove("locked");
+    if (await checkToken()) load();
+  } else showLogin(r ? "Utilizator sau parolă greșite." : "Serverul nu răspunde, încearcă din nou.");
+});
+
+async function gh(path, opts = {}) {
+  const r = await fetch(path.startsWith("http") ? path : API + path, {
+    ...opts,
+    headers: PROXY ? { Accept: "application/vnd.github+json", "X-NZM-Auth": AUTH, ...(opts.headers || {}) }
+      : { Accept: "application/vnd.github+json", Authorization: `Bearer ${TOKEN}`, "X-GitHub-Api-Version": "2022-11-28", ...(opts.headers || {}) },
+  });
+  if (PROXY && r.status === 401) { localStorage.removeItem("nzm_auth"); showLogin("Te rugăm să te autentifici."); }
+  if (!r.ok) {
+    let msg = r.status + "";
+    try { msg += " " + (await r.json()).message; } catch {}
+    throw new Error(msg);
+  }
+  return r.status === 204 ? null : r;
+}
+const ghJson = async (p, o) => (await gh(p, o)).json();
+async function readFile(path, as = "json") {           // path relative to docs/
+  if (TOKEN) {
+    const r = await gh(`/contents/docs/${path}?ref=main&t=${Date.now()}`, { headers: { Accept: "application/vnd.github.raw" } });
+    return as === "blob" ? r.blob() : as === "text" ? r.text() : r.json();
+  }
+  const r = await fetch(`${path}?t=${Date.now()}`, { cache: "no-store" });
+  if (!r.ok) throw new Error(r.status);
+  return as === "blob" ? r.blob() : as === "text" ? r.text() : r.json();
+}
+const b64 = (s) => btoa(unescape(encodeURIComponent(s)));
+
+async function checkToken() {
+  if (PROXY) {
+    $("tokBtn").style.display = "none";
+    if (!AUTH) { $("logoutBtn").style.display = "none"; showLogin(); return false; }
+    $("logoutBtn").style.display = "";
+  }
+  if (!TOKEN) { $("setup").style.display = ""; $("who").textContent = "neconfigurat"; return false; }
+  try {
+    const repo = await ghJson("");
+    const ok = repo.permissions && repo.permissions.push;
+    $("who").textContent = ok ? "conectat" : "fără drept de scriere";
+    $("setup").style.display = ok || PROXY ? "none" : "";
+    return ok;
+  } catch (e) {
+    $("who").textContent = PROXY ? "server indisponibil" : "token invalid / expirat";
+    $("setup").style.display = PROXY ? "none" : "";
+    return false;
+  }
+}
+$("tokBtn").onclick = () => { $("setup").style.display = ""; $("tok").focus(); };
+$("tokSave").onclick = async () => {
+  TOKEN = $("tok").value.trim();
+  localStorage.setItem("nzm_token", TOKEN);
+  $("tok").value = "";
+  if (await checkToken()) load();
+  else alert("Tokenul nu are acces de scriere la repo. Verifică pașii 3–4.");
+};
+
+// =============================================================== jobs: status shown in the history card
+const JOBS = {};   // slug -> { state: "run" | "ok" | "err", text, link, name, url }
+function setJob(slug, job) {
+  if (job.state && job.state !== "run") Object.assign(job, { ph: null, pct: 0 });  // a finished job keeps no %
+  JOBS[slug] = { ...(JOBS[slug] || {}), ...job }; render();
+}
+
+// --- running jobs survive a page reload: what is needed to find the GitHub run again is kept in the browser
+const TRACK_KEY = "nzm-jobs";
+const tracked = () => { try { return JSON.parse(localStorage.getItem(TRACK_KEY) || "{}"); } catch { return {}; } };
+function track(slug, info) {
+  const t = tracked(); t[slug] = { ...(t[slug] || { at: Date.now() }), ...info };
+  try { localStorage.setItem(TRACK_KEY, JSON.stringify(t)); } catch {}
+}
+function untrack(slug) { const t = tracked(); delete t[slug]; try { localStorage.setItem(TRACK_KEY, JSON.stringify(t)); } catch {} }
+async function resumeJobs() {
+  for (const [slug, t] of Object.entries(tracked())) {
+    if (Date.now() - t.at > 20 * 60000) { untrack(slug); continue; }          // too old: the history shows the result
+    const secs = (Date.now() - t.at) / 1000;
+    JOBS[slug] = { state: "run", text: t.text || "Se generează", name: t.name || slug, url: t.url, pct: Math.min(90, Math.round(secs)) };
+    phase(slug, Math.min(90, Math.round(secs)), 95, 40);
+    (async () => {
+      try {
+        const run = t.runId ? await ghJson(`/actions/runs/${t.runId}`)
+          : await findRun((r) => t.sha ? r.head_sha === t.sha : (r.display_title || "").includes(`[${t.rid}]`), t.since);
+        track(slug, { runId: run.id });
+        const res = await follow(run, [slug]);
+        untrack(slug);
+        if (t.kind === "del") { delete JOBS[slug]; await load(); if (!res.ok) setJob(slug, { state: "err", text: "Ștergerea nu a reușit" }); return; }
+        if (res.ok) {
+          const real = (res.notes.find((n) => n.title === "slug") || {}).message || slug;
+          if (real !== slug) delete JOBS[slug];
+          await load(); setJob(real, { state: "ok", text: "Finalizat" });
+        } else setJob(slug, { state: "err", text: t.kind === "edit" ? "Regenerarea nu a reușit" : "Generarea nu a reușit" });
+      } catch (e) { untrack(slug); setJob(slug, { state: "err", text: e.message }); }
+    })();
+  }
+  render();
+}
+
+// --- progress in %: each phase of a job has a range and a typical length; inside it the number
+// climbs quickly at first and slows near the end of the range, so it never sits still and never overshoots
+function phase(slug, from, to, secs) {
+  const j = JOBS[slug]; if (!j) return;
+  const first = !j.ph;
+  j.ph = { from: Math.max(from, j.pct || 0), to, secs, t0: Date.now() };
+  if (first) render(); else tickPct();   // first phase: the card switches to the pill with %
+}
+function tickPct() {
+  for (const [slug, j] of Object.entries(JOBS)) {
+    if (j.state !== "run" || !j.ph) continue;
+    const { from, to, secs, t0 } = j.ph;
+    j.pct = Math.max(j.pct || 0, Math.floor(from + (to - from) * (1 - Math.exp(-1.6 * (Date.now() - t0) / 1000 / secs))));
+    document.querySelectorAll(`[data-pct="${slug}"]`).forEach((el) => {
+      el.style.setProperty("--p", j.pct + "%");
+      el.querySelector("b").textContent = j.pct + "%";
+    });
+  }
+}
+setInterval(tickPct, 400);
+
+async function findRun(filter, since) {
+  for (let i = 0; i < 40; i++) {
+    await sleep(3000);
+    const res = await ghJson(`/actions/workflows/${WF}/runs?per_page=10&created=${encodeURIComponent(">=" + since)}`);
+    const run = res.workflow_runs.find(filter);
+    if (run) return run;
+  }
+  throw new Error("jobul nu a pornit");
+}
+
+async function follow(run, slugs = []) {
+  let step = "";
+  while (true) {
+    const r = await ghJson(`/actions/runs/${run.id}`);
+    if (r.status === "in_progress" && slugs.length) {
+      // which step GitHub is on: setup, reading the site and building the files, saving
+      try {
+        const st = ((await ghJson(`/actions/runs/${run.id}/jobs`)).jobs[0] || {}).steps || [];
+        const cur = (st.find((x) => x.status === "in_progress") || {}).name || "";
+        const key = /Citire|Regenerare|Ștergere/.test(cur) ? "gen" : /Salvare|Post|Complete/.test(cur) ? "save" : "setup";
+        if (key !== step) {
+          step = key;
+          slugs.forEach((s) => key === "setup" ? phase(s, 15, 34, 16)
+            : key === "gen" ? phase(s, 34, 92, (JOBS[s] || {}).slow ? 70 : 30) : phase(s, 92, 98, 5));
+        }
+      } catch {}
+    }
+    if (r.status === "completed") {
+      const jobs = await ghJson(`/actions/runs/${run.id}/jobs`);
+      let notes = [];
+      if (jobs.jobs[0]) { try { notes = await ghJson(`/check-runs/${jobs.jobs[0].id}/annotations`); } catch {} }
+      // the generate step may fail "softly" (continue-on-error): success only if it reported the client slug
+      const failed = notes.some((n) => n.annotation_level === "failure");
+      const slugged = notes.some((n) => n.title === "slug");
+      return { ok: r.conclusion === "success" && (slugged || !failed), run: r, notes };
+    }
+    await sleep(4000);
+  }
+}
+
+// --- switches
+const segValue = (name) => (document.querySelector(`.seg[data-name="${name}"] button.on`) || {}).dataset?.v || "";
+function setSeg(name, v) {
+  document.querySelectorAll(`.seg[data-name="${name}"] button`).forEach((b) => b.classList.toggle("on", b.dataset.v === v));
+}
+document.querySelectorAll(".seg button").forEach((btn) => btn.onclick = () => setSeg(btn.parentNode.dataset.name, btn.dataset.v));
+// red pill that slides between the options
+function placePill(seg) {
+  let pill = seg.querySelector(".pill");
+  if (!pill) { pill = document.createElement("span"); pill.className = "pill"; seg.prepend(pill); seg.classList.add("ready"); }
+  const on = seg.querySelector("button.on");
+  if (on) { pill.style.left = on.offsetLeft + "px"; pill.style.width = on.offsetWidth + "px"; }
+}
+document.querySelectorAll(".seg").forEach((seg) => {
+  placePill(seg);
+  new MutationObserver(() => placePill(seg)).observe(seg, { subtree: true, attributes: true, attributeFilter: ["class"] });
+});
+window.addEventListener("resize", () => document.querySelectorAll(".seg").forEach(placePill));
+document.fonts && document.fonts.ready.then(() => document.querySelectorAll(".seg").forEach(placePill));
+// dialogs fade out instead of vanishing
+const nativeClose = HTMLDialogElement.prototype.close;
+HTMLDialogElement.prototype.close = function (v) {
+  if (!this.open || this.classList.contains("closing")) return;
+  this.classList.add("closing");
+  setTimeout(() => { this.classList.remove("closing"); nativeClose.call(this, v); }, 170);
+};
+document.addEventListener("cancel", (e) => { if (e.target.tagName === "DIALOG") { e.preventDefault(); e.target.close(); } }, true);
+
+// --- new client / re-read
+// --- pages captured in the team member's browser (bookmark button or saved page)
+let CAPTURE = null;
+const APP_ORIGIN = location.origin;
+function setCapture(cap) {
+  CAPTURE = cap;
+  if (!cap) { $("capBar").hidden = true; return; }
+  const vals = Object.values(cap.items || {});
+  const imgs = vals.filter((v) => v.b64).length, pages = vals.length - imgs;
+  if (cap.url) $("url").value = cap.url;
+  $("capText").textContent = `Preluat din browser: ${domOf(cap.url)} · ${pages} ${pages === 1 ? "pagină" : "pagini"}, ${imgs} ${imgs === 1 ? "imagine" : "imagini"}. Apasă Generează.`;
+  $("capBar").hidden = false;
+  $("url").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+$("capClear").onclick = () => setCapture(null);
+// the captured page as a file: what the bookmark saw, to send when a client comes out wrong
+$("capSave").onclick = () => {
+  if (!CAPTURE) return;
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({ type: "nzm-capture", url: CAPTURE.url, items: CAPTURE.items })], { type: "application/json" }));
+  a.download = `pagina-preluata-${slugOf(CAPTURE.url)}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+};
+function validCapture(d) {
+  return d && d.type === "nzm-capture" && typeof d.url === "string" && /^https?:\/\//.test(d.url) && d.items && typeof d.items === "object";
+}
+window.addEventListener("message", (e) => {
+  if (!validCapture(e.data)) return;
+  setCapture({ url: e.data.url, items: e.data.items });
+  try { e.source && e.source.postMessage("nzm-received", e.origin); } catch {}
+  if (!e.data.stub) {
+    $("capText").textContent += " Butonul tău din bookmark bar e o versiune veche: trage-l din nou o dată (de acum se actualizează singur).";
+  } else {
+    // the page waits for "Generează": settings (method, discount, form type…) can still be changed
+    $("genBtn").classList.remove("ready"); void $("genBtn").offsetWidth; $("genBtn").classList.add("ready");
+  }
+});
+if (location.hash === "#capture") {
+  history.replaceState(null, "", location.pathname);
+  let tries = 0;
+  const ping = setInterval(() => {
+    if (CAPTURE || ++tries > 40 || !window.opener) return clearInterval(ping);
+    try { window.opener.postMessage("nzm-ready", "*"); } catch { clearInterval(ping); }
+  }, 500);
+}
+$("capFile").onchange = async () => {
+  const f = $("capFile").files[0];
+  $("capFile").value = "";
+  if (!f) return;
+  const text = await f.text();
+  if (/\.json$/i.test(f.name) || text.trim().startsWith("{")) {
+    try { const d = JSON.parse(text); if (validCapture(d)) return setCapture({ url: d.url, items: d.items }); } catch {}
+    return alert("Fișierul nu e o pagină preluată de butonul NewsMAN.");
+  }
+  // saved page: take the address from the page itself, or from the Link field
+  const doc = new DOMParser().parseFromString(text, "text/html");
+  const fromPage = (doc.querySelector('link[rel="canonical"]') || {}).href || (doc.querySelector('meta[property="og:url"]') || {}).content || "";
+  let url = $("url").value.trim() || fromPage;
+  if (url && !/^https?:/.test(url)) url = "https://" + url;
+  if (!url || !slugOf(url)) return alert("Scrie întâi adresa site-ului în câmpul „Link site”, apoi încarcă pagina salvată.");
+  setCapture({ url, items: { [url]: { type: "text/html", final: url, text } } });
+};
+async function initBookmark() {
+  try {
+    // the bookmark loads the latest capture.js every time, so it never needs to be dragged again after an update;
+    // the copy embedded in it is only a fallback for sites that block outside scripts
+    const code = (await (await fetch("capture.js", { cache: "no-store" })).text()).replace(/^\s*\/\/.*$/gm, "").replace(/\n\s*/g, "\n");
+    const src = new URL("capture.js", location.href).href;
+    const stub = `(function(){window.__nzmStub=1;var s=document.createElement("script");s.src=${JSON.stringify(src)}+"?v="+Date.now();` +
+      `s.onerror=function(){${code}};(document.head||document.documentElement).appendChild(s)})()`;
+    $("bmLink").href = "javascript:" + encodeURIComponent(stub);
+    $("bmLink").onclick = (e) => { e.preventDefault(); alert("Trage butonul în bara de favorite (Ctrl+Shift+B o afișează), apoi apasă-l pe site-ul clientului."); };
+  } catch {}
+}
+initBookmark();
+
+$("gen").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (!(await checkToken())) return;
+  const url = $("url").value.trim();
+  if (!slugOf(url)) return alert("Link invalid");
+  const inputs = { url, name: $("name").value.trim(), discount: $("discount").value.trim(), sender_email: $("sender").value.trim(),
+    form_type: segValue("form_type"), site_type: segValue("site_type"), lang: segValue("lang"),
+    source: BRANDFETCH ? "brandfetch" : "nzm" };
+  const cap = CAPTURE && domOf(CAPTURE.url) === domOf(url) ? CAPTURE : null;
+  $("gen").reset(); setSeg("form_type", "popup"); setSeg("site_type", "auto"); setSeg("lang", "auto"); setCapture(null);
+  runJob(inputs, cap);
+});
+
+// the progress shows in the history: go there (under the sticky header)
+function toHistory() {
+  const h = document.querySelector(".histpanel");
+  if (h) window.scrollTo({ top: h.previousElementSibling.getBoundingClientRect().top + scrollY - 80, behavior: "smooth" });
+}
+
+async function runJob(inputs, cap) {
+  const url = inputs.url;
+  let slug = slugOf(url);
+  const source = inputs.source || "nzm";
+  inputs = { ...inputs, rid: Math.random().toString(36).slice(2, 8) };
+  delete inputs.bundle; delete inputs.bundle_key; delete inputs.source; delete inputs.brandfetch;
+  const since = new Date(Date.now() - 60000).toISOString().slice(0, 19) + "Z";
+  setJob(slug, { state: "run", text: cap ? "Se trimite pagina preluată" : source === "brandfetch" ? "Se identifică brandul" : "Se generează",
+    name: inputs.name || slug, url, inputs: { ...inputs, source }, cap, pct: 0 });
+  phase(slug, 0, 8, 6);
+  track(slug, { kind: "gen", rid: inputs.rid, since, name: inputs.name || slug, url, text: "Se generează" });
+  toHistory();
+  try {
+    if (cap) {
+      // encrypted with a one-time key: the public repo only ever holds unreadable bytes
+      const path = `inbox/${inputs.rid}.json`;
+      const key = crypto.getRandomValues(new Uint8Array(32)), iv = crypto.getRandomValues(new Uint8Array(12));
+      const ck = await crypto.subtle.importKey("raw", key, "AES-GCM", false, ["encrypt"]);
+      const enc = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, ck,
+        new TextEncoder().encode(JSON.stringify({ url: cap.url, items: cap.items }))));
+      const bytesB64 = (u8) => { let b = ""; for (let i = 0; i < u8.length; i += 0x8000) b += String.fromCharCode(...u8.subarray(i, i + 0x8000)); return btoa(b); };
+      await gh(`/contents/${path}`, { method: "PUT", body: JSON.stringify({
+        message: `Pagină preluată ${domOf(url)}`, content: b64(JSON.stringify({ v: 1, iv: bytesB64(iv), data: bytesB64(enc) })) }) });
+      inputs.bundle = path;
+      inputs.bundle_key = bytesB64(key);
+      setJob(slug, { text: "Se generează" });
+    }
+    if (source === "brandfetch") {
+      // Cloudflare asks NewsMAN Brandfetch; the result (now or by webhook) lands in inbox/ for the generator
+      const r = await fetch(PROXY + "/bf/start", { method: "POST", headers: { "Content-Type": "application/json", "X-NZM-Auth": AUTH },
+        body: JSON.stringify({ url, rid: inputs.rid }) });
+      const d = await r.json().catch(() => ({}));
+      if (r.ok && d.path) {   // no answer from the brand service: the generator reads the brand from the site alone
+        inputs.brandfetch = d.path;
+        setJob(slug, { text: d.ready ? "Se generează" : "Se analizează brandul", slow: !d.ready });
+      } else setJob(slug, { text: "Se generează" });
+    }
+    phase(slug, 8, 15, 12);   // GitHub picks up the job
+    await gh(`/actions/workflows/${WF}/dispatches`, { method: "POST", body: JSON.stringify({ ref: "main", inputs }) });
+    const run = await findRun((r) => (r.display_title || "").includes(`[${inputs.rid}]`), since);
+    track(slug, { runId: run.id });
+    const res = await follow(run, [slug]);
+    untrack(slug);
+    if (res.ok) {
+      phase(slug, 98, 100, 1);
+      const real = (res.notes.find((n) => n.title === "slug") || {}).message || slug;
+      if (real !== slug) { delete JOBS[slug]; slug = real; }
+      await load();
+      setJob(slug, { state: "ok", text: "Finalizat" });
+    } else {
+      const fails = res.notes.filter((n) => n.annotation_level === "failure" && n.title !== "slug");
+      const err = fails.find((n) => n.title === "Eroare generare") || fails.find((n) => !/exit code/i.test(n.message)) || fails[0];
+      // a technical message from GitHub ("exit code 128") says nothing to us: a plain sentence instead
+      const msg = err && !/exit code|Process completed/i.test(err.message) ? err.message : "Generarea nu a reușit. Încearcă din nou.";
+      setJob(slug, { state: "err", text: msg });
+    }
+  } catch (err) { untrack(slug); setJob(slug, { state: "err", text: err.message }); }
+}
+
+const domOf = (u) => { try { return new URL(/^https?:/.test(u) ? u : "https://" + u).hostname.replace(/^www\./, ""); } catch { return ""; } };
+function dropJob(slug) { delete JOBS[slug]; render(); }
+function retryJob(slug) { const j = JOBS[slug]; if (j && j.inputs) { delete JOBS[slug]; runJob(j.inputs, j.cap); } }
+function captureHelp(slug) {
+  const j = JOBS[slug] || {};
+  $("url").value = j.url || "";
+    $("blockedHelp").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+// every <label> followed by its field gets for= (screen readers, and clicking the label focuses the field)
+let labelSeq = 0;
+function linkLabels(root = document) {
+  root.querySelectorAll("label:not([for])").forEach((l) => {
+    const f = l.querySelector("input,select,textarea") || (l.nextElementSibling && l.nextElementSibling.matches("input,select,textarea") ? l.nextElementSibling : null);
+    if (!f || l.contains(f)) return;
+    if (!f.id) f.id = "f" + ++labelSeq;
+    l.htmlFor = f.id;
+  });
+}
+linkLabels();
+new MutationObserver(() => linkLabels($("edForm"))).observe($("edForm"), { childList: true });
+
+// =============================================================== history
+let CLIENTS = [];
+try { localStorage.removeItem("nzm-fresh"); } catch {}
+// the last list is kept in the browser and shown at once; the fresh one replaces it a moment later
+try { if (localStorage.getItem("nzm_auth") || !PROXY) CLIENTS = JSON.parse(localStorage.getItem("nzm-clients") || "[]"); } catch {}
+async function load() {
+  try {
+    CLIENTS = await readFile("clients/index.json");
+    try { localStorage.setItem("nzm-clients", JSON.stringify(CLIENTS)); } catch {}
+  } catch { if (!CLIENTS.length) CLIENTS = []; }
+  $("clients").classList.add("anim");
+  render();
+  setTimeout(() => $("clients").classList.remove("anim"), 600);
+  openLinkedPreview();
+}
+// a second click on the (empty) search box leaves it
+$("filter").addEventListener("mousedown", (e) => {
+  if (document.activeElement === $("filter") && !$("filter").value) { e.preventDefault(); $("filter").blur(); }
+});
+$("filter").oninput = () => { $("searchBox").classList.toggle("has", !!$("filter").value); PAGE = 1; render(); };
+$("clearFilter").onclick = (e) => { $("filter").value = ""; $("searchBox").classList.remove("has"); render(); $("filter").blur(); e.currentTarget.blur(); };
+
+// the last attempt failed (kept until a generation works): the earlier files are still the ones shown
+function failedHtml(c) {
+  if (!c.failed) return "";
+  const t = String(c.failed.error || "").replace(/^.*exit code.*$/i, "") || "Ultima încercare nu a reușit.";
+  return `<span class="status err" title="${esc(t)}">${icon("x")}<span>${esc(fmtDate(c.failed.at))}: ${esc(t.slice(0, 180))}</span></span>`;
+}
+function statusHtml(slug) {
+  const j = JOBS[slug];
+  if (!j) return "";
+  if (j.state === "run") return j.ph
+    ? `<span class="status run prog" data-pct="${slug}" style="--p:${j.pct || 0}%"><span class="spin"></span>${esc(j.text)}<b>${j.pct || 0}%</b></span>`
+    : `<span class="status run"><span class="spin"></span>${esc(j.text)}</span>`;
+  if (j.state === "ok") return `<span class="status ok">${icon("check")}${esc(j.text)}</span>`;
+  return `<span class="status err" title="${esc(j.text)}">${icon("x")}<span>${esc(String(j.text).slice(0, 180))}</span></span>`;
+}
+
+// clients are deleted 30 days after their last generation (nightly clean-up): every card shows the days left
+const KEEP_DAYS = 30;
+function expiryHtml(when) {
+  const m = /^(\d{4})-(\d\d)-(\d\d) (\d\d):(\d\d)/.exec(when || "");
+  if (!m) return "";
+  const left = KEEP_DAYS - Math.floor((Date.now() - Date.UTC(+m[1], m[2] - 1, +m[3], +m[4], +m[5])) / 864e5);
+  const txt = left <= 0 ? "se șterge la noapte" : left === 1 ? "o zi rămasă" : `${left}${left >= 20 ? " de" : ""} zile rămase`;
+  return `<span class="sep"> · </span><span class="expiry${left <= 7 ? " warn" : ""}${left <= 2 ? " soon" : ""}" title="Clienții se păstrează ${KEEP_DAYS} de zile">${txt}</span>`;
+}
+
+// open the site, copy the preview link, delete: icons next to the name; on phones a row of labelled buttons
+function toolsHtml(c, cls, labels) {
+  const l = (t) => labels ? `<span>${t}</span>` : "";
+  return `<span class="${cls}"><a href="${esc(c.url)}" target="_blank" rel="noopener" title="Deschide site-ul">${icon("ext")}${l("Site")}</a>` +
+    `<button type="button" title="Copiază linkul de previzualizare" onclick="copyPreview(this, '${c.slug}')">${icon("link")}${l("Link")}</button>` +
+    `<button type="button" title="Șterge din istoric" onclick="askDelete(['${c.slug}'])">${icon("trash")}${l("Șterge")}</button></span>`;
+}
+function render() {
+  const box = $("clients");
+  const q = $("filter").value.toLowerCase();
+  const known = new Set(CLIENTS.map((c) => c.slug));
+  // clients still being generated for the first time
+  const pending = Object.entries(JOBS).filter(([s, j]) => !known.has(s) && j.state !== "ok").map(([s, j]) => `
+    <div class="card client pending" id="c-${s}">
+      <span></span><div class="logo"></div>
+      <div><h3>${esc(domOf(j.url) || j.name || s)}</h3><div class="dom">${j.state === "err" ? "nu a putut fi generat" : "se generează…"}</div><div class="tags">${statusHtml(s)}</div></div>
+      <div class="actions">${j.state === "err" ? `
+        <button class="dl" onclick="captureHelp('${s}')">${icon("dl")}Preia din browser</button>
+        <button onclick="retryJob('${s}')">${icon("refresh")}Încearcă din nou</button>
+        <button onclick="dropJob('${s}')">${icon("x")}Ascunde</button>` : ""}</div>
+    </div>`);
+  const list = visible();
+  // 10 per page; the count next to "Istoric" is every site with templates
+  const pages = Math.max(1, Math.ceil(list.length / PER_PAGE));
+  PAGE = Math.min(PAGE, pages);
+  const shown = list.slice((PAGE - 1) * PER_PAGE, PAGE * PER_PAGE);
+  $("histCount").textContent = `${list.length} din ${CLIENTS.length}`;
+  // always in place; greyed out while everything is at its default
+  $("fReset").disabled = !(FILTERS_ON() || q || $("fSort").value !== "new");
+  $("pager").innerHTML = pages < 2 ? "" :
+    `<button ${PAGE === 1 ? "disabled" : ""} onclick="goPage(${PAGE - 1})" aria-label="Pagina anterioară">‹</button>` +
+    Array.from({ length: pages }, (_, i) => `<button class="${i + 1 === PAGE ? "on" : ""}" onclick="goPage(${i + 1})">${i + 1}</button>`).join("") +
+    `<button ${PAGE === pages ? "disabled" : ""} onclick="goPage(${PAGE + 1})" aria-label="Pagina următoare">›</button>`;
+  const cards = shown.map((c) => `
+    <div class="card client${SEL.has(c.slug) ? " sel" : ""}" id="c-${c.slug}">
+      <input type="checkbox" class="pick" aria-label="Selectează ${esc(c.domain)}" title="${!SEL.has(c.slug) && SEL.size >= MAX_SEL ? "Poți selecta maximum 3" : "Selectează"}" ${SEL.has(c.slug) ? "checked" : ""} ${!SEL.has(c.slug) && SEL.size >= MAX_SEL ? "disabled" : ""} onchange="toggleSel('${c.slug}', this.checked)">
+      <a class="logo" href="#preview=${esc(c.slug)}" onclick="event.preventDefault();preview('${c.slug}')" title="Previzualizare">${c.logo ? `<img src="${esc(fresh(c.logo))}" alt="">` : `<span class="wordmark" style="color:${esc(c.logo_color || "#18181b")}">${esc(c.name)}</span>`}</a>
+      <div><h3><a href="#preview=${esc(c.slug)}" onclick="event.preventDefault();preview('${c.slug}')" title="Previzualizare">${esc(c.domain)}</a>${toolsHtml(c, "tools")}</h3>
+        <div class="dom">${esc(fmtDate(c.generated_at))}${expiryHtml(c.generated_at)}</div>
+        <div class="tags">
+          ${c.site_type === "non-ecommerce" ? `<span class="tag">${icon("globe")}Non-e-commerce</span>` : `<span class="tag">${icon("cart")}E-commerce</span>`}
+          ${c.form_type === "embed" ? `<span class="tag">${icon("embed")}<span class="lgw">Formular </span><span class="cap">embed</span></span>` : `<span class="tag">${icon("popup")}<span class="lgw">Formular </span><span class="cap">pop-up</span></span>`}
+          ${c.lang === "en" ? `<span class="tag">${icon("globe")}English</span>` : ""}
+          ${statusHtml(c.slug) || failedHtml(c)}
+        </div></div>
+      <div class="actions">
+        <button class="dl" onclick="askDownload('${c.slug}')">${icon("dl")}Descarcă</button>
+        <button onclick="preview('${c.slug}')">${icon("eye")}Previzualizare</button>
+        <button onclick="edit('${c.slug}')">${icon("edit")}Editează</button>
+        <button onclick="rescrape('${c.slug}')" title="Generează din nou din site. Pentru corecturi, folosește Editează.">${icon("refresh")}Recitește site</button>
+      </div>${toolsHtml(c, "tools-m", true)}</div>`);
+  const all = (q || FILTERS_ON() || PAGE > 1 ? [] : pending).concat(cards);
+  // while searching or filtering the list never gets shorter than it was: the page keeps its height,
+  // so the view stays where it is (empty grey space instead of a jump up); clearing gives it back
+  box.style.minHeight = q || FILTERS_ON() ? Math.max(box.offsetHeight, parseFloat(box.style.minHeight) || 0) + "px" : "";
+  box.innerHTML = all.length ? all.join("") : `<div class="empty">Niciun client${q || FILTERS_ON() ? " găsit" : " încă"}.</div>`;
+  syncSel(list);
+  document.querySelectorAll(".histtools select").forEach(ddRefresh);
+}
+
+// --- selection
+const SEL = new Set();
+const MAX_SEL = 3;   // keep the load on GitHub small
+// --- dropdowns for the history filters (the real <select> keeps the value; this draws it)
+const SORT_IDS = ["fSort"];
+function ddCount(id, v) { return SORT_IDS.includes(id) ? null : visible({ [ { fType: "type", fForm: "form", fLang: "lang" }[id] ]: v }).length; }
+function ddRefresh(sel) {
+  const dd = sel.nextElementSibling;
+  if (!dd || !dd.classList.contains("dd")) return;
+  const cur = sel.options[sel.selectedIndex];
+  dd.querySelector(".dd-btn span").textContent = cur ? cur.text : "";
+  dd.querySelector(".dd-menu").innerHTML = [...sel.options].map((o) => {
+    const n = ddCount(sel.id, o.value);
+    return `<button type="button" data-v="${esc(o.value)}" class="${o.value === sel.value ? "on" : ""}" ${n === 0 && o.value ? "disabled" : ""}>` +
+      `<span>${esc(o.text)}</span>${n === null ? "" : `<span class="n">${n}</span>`}</button>`;
+  }).join("");
+}
+function ddClose(except) { document.querySelectorAll(".dd.open").forEach((d) => d !== except && d.classList.remove("open")); }
+function ddMake(sel) {
+  const dd = document.createElement("span");
+  dd.className = "dd" + (sel.closest(".sortl") ? " right" : "");
+  dd.innerHTML = `<button type="button" class="dd-btn" aria-haspopup="listbox"><span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><span class="dd-menu" role="listbox"></span>`;
+  sel.after(dd);
+  const btn = dd.querySelector(".dd-btn");
+  btn.onclick = () => { ddRefresh(sel); ddClose(dd); dd.classList.toggle("open"); if (!dd.classList.contains("open")) btn.blur(); };
+  dd.querySelector(".dd-menu").onclick = (e) => {
+    const b = e.target.closest("button[data-v]");
+    if (!b || b.disabled) return;
+    sel.value = b.dataset.v; dd.classList.remove("open"); btn.blur();
+    sel.onchange && sel.onchange();
+  };
+  ddRefresh(sel);
+}
+document.addEventListener("click", (e) => { if (!e.target.closest(".dd")) ddClose(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") ddClose(); });
+// "/" anywhere on the page jumps to the history search (not while typing, not with a window open)
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey || document.querySelector("dialog[open]")) return;
+  if (e.target.closest && e.target.closest("input, textarea, select, [contenteditable]")) return;
+  e.preventDefault();
+  const f = $("filter");
+  if (f.getBoundingClientRect().top < 80 || f.getBoundingClientRect().bottom > innerHeight) f.scrollIntoView({ behavior: "smooth", block: "center" });
+  f.focus({ preventScroll: true });
+});
+
+// --- history: filters, sorting, pages
+const PER_PAGE = 10;
+let PAGE = 1;
+const FILTER_IDS = ["fType", "fForm", "fLang"];
+const FILTERS_ON = () => FILTER_IDS.some((id) => $(id).value);
+let BRANDFETCH = false;
+function visible(over) {
+  const q = $("filter").value.toLowerCase();
+  const f = { type: $("fType").value, form: $("fForm").value, lang: $("fLang").value, ...(over || {}) };
+  const list = CLIENTS.filter((c) => (!q || (c.name + c.domain).toLowerCase().includes(q))
+    && (!f.type || c.site_type === f.type)
+    && (!f.form || (c.form_type || "popup") === f.form)
+    && (!f.lang || (c.lang || "ro") === f.lang));
+  const sort = $("fSort").value;
+  const name = (c) => (c.domain || c.name || "").toLowerCase();
+  // last change: a generation or a failed attempt (both are changes)
+  const changed = (c) => [String(c.generated_at || ""), String((c.failed || {}).at || "")].sort().pop();
+  list.sort((a, b) => sort === "az" ? name(a).localeCompare(name(b), "ro")
+    : sort === "za" ? name(b).localeCompare(name(a), "ro")
+    : sort === "old" ? changed(a).localeCompare(changed(b))
+    : changed(b).localeCompare(changed(a)));
+  // what is happening right now (generating, just finished or just failed) is on top while sorted by last change
+  const running = (c) => ({ run: 2, err: 1, ok: 1 })[(JOBS[c.slug] || {}).state] || 0;
+  return sort === "new" ? list.sort((a, b) => running(b) - running(a)) : list;
+}
+function goPage(n) { PAGE = n; render(); $("histCount").scrollIntoView({ behavior: "smooth", block: "start" }); }
+[...FILTER_IDS, "fSort"].forEach((id) => {
+  try { localStorage.removeItem("nzm-" + id); } catch {}   // filters start fresh on every page load
+  $(id).onchange = () => { PAGE = 1; render(); };
+});
+document.querySelectorAll(".histtools select").forEach(ddMake);
+$("year").textContent = new Date().getFullYear();
+$("fReset").onclick = () => {
+  FILTER_IDS.forEach((id) => { $(id).value = ""; });
+  $("fSort").value = "new";
+  $("filter").value = ""; $("searchBox").classList.remove("has"); PAGE = 1; render();
+};
+function toggleSel(slug, on) { if (on && SEL.size >= MAX_SEL) return render(); on ? SEL.add(slug) : SEL.delete(slug); render(); }
+function syncSel(list) {
+  for (const s of [...SEL]) if (!CLIENTS.some((c) => c.slug === s)) SEL.delete(s);
+  const n = SEL.size;
+  $("selCount").textContent = n ? `${n} din ${MAX_SEL} selectate:` : `selectează max. ${MAX_SEL}`;
+  $("dlSel").disabled = $("rsSel").disabled = $("clrSel").disabled = $("delSel").disabled = !n;
+  $("selbar").style.display = CLIENTS.length ? "" : "none";
+  $("selbar").classList.toggle("has", n > 0);  // on phones the bar shows only once something is ticked
+}
+$("clrSel").onclick = () => { SEL.clear(); render(); };
+$("delSel").onclick = () => askDelete(CLIENTS.filter((c) => SEL.has(c.slug)).map((c) => c.slug));
+
+// a click on the dimmed area around a window closes it (the edit form keeps its X, so typed changes are not lost)
+["dlg", "pv"].forEach((id) => $(id).addEventListener("click", (e) => {
+  if (e.target !== e.currentTarget) return;
+  const r = e.currentTarget.getBoundingClientRect();
+  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) e.currentTarget.close();
+}));
+
+// --- delete from the history (the run removes their folders; nothing else is touched)
+function askDelete(slugs) {
+  const names = slugs.map((s) => (CLIENTS.find((c) => c.slug === s) || {}).domain || s);
+  $("dlgTitle").textContent = slugs.length === 1 ? "Ștergi " + names[0] + "?" : `Ștergi ${slugs.length} clienți?`;
+  $("dlgBody").innerHTML = `<p style="margin:2px 2px 8px;line-height:1.5;color:var(--muted)">${slugs.length === 1 ? "Clientul dispare" : esc(names.join(", ")) + " dispar"} din istoric, cu tot cu fișierele generate. Poți oricând să-l generezi din nou.</p>
+    <div class="confirm"><button id="delNo">${icon("x")}Renunță</button><button class="dl" id="delYes">${icon("trash")}Șterge</button></div>`;
+  $("delNo").onclick = () => $("dlg").close();
+  $("delYes").onclick = () => { $("dlg").close(); runDelete(slugs); };
+  $("dlg").showModal();
+  $("dlg").focus();  // the dialog takes focus, so no ring lights up a button on open
+}
+async function runDelete(slugs) {
+  if (!(await checkToken())) return;
+  const rid = Math.random().toString(36).slice(2, 8);
+  const since = new Date(Date.now() - 60000).toISOString().slice(0, 19) + "Z";
+  slugs.forEach((s) => { SEL.delete(s); setJob(s, { state: "run", text: "Se șterge", pct: 0 }); phase(s, 0, 15, 14);
+    track(s, { kind: "del", rid, since, name: s, text: "Se șterge" }); });
+  try {
+    await gh(`/actions/workflows/${WF}/dispatches`, { method: "POST", body: JSON.stringify({ ref: "main", inputs: { url: "", delete: slugs.join(","), rid } }) });
+    const run = await findRun((r) => (r.display_title || "").includes(`[${rid}]`), since);
+    slugs.forEach((s) => track(s, { runId: run.id }));
+    const res = await follow(run, slugs);
+    slugs.forEach((s) => { delete JOBS[s]; untrack(s); });
+    if (!res.ok) slugs.forEach((s) => setJob(s, { state: "err", text: "Ștergerea nu a reușit" }));
+    await load();
+  } catch (e) { slugs.forEach((s) => { untrack(s); setJob(s, { state: "err", text: e.message }); }); }
+}
+$("dlSel").onclick = async () => {
+  const slugs = CLIENTS.filter((c) => SEL.has(c.slug)).map((c) => c.slug);
+  $("dlSel").disabled = true;
+  for (const s of slugs) await downloadAll(s);
+  syncSel(visible());
+};
+$("rsSel").onclick = async () => {
+  const slugs = CLIENTS.filter((c) => SEL.has(c.slug)).map((c) => c.slug);
+  SEL.clear();
+  slugs.forEach((s) => setJob(s, { state: "run", text: "În așteptare", ph: null, pct: 0 }));
+  slugs.forEach((s) => rescrape(s));   // in parallel: the generator merges the results
+};
+
+// --- download dialog: one file or all three
+const KIND_LABEL = { formular: "Formular", automatizare: "Automatizare", newsletter: "Newsletter (draft)" };
+const PART_LABEL = { formular: "Tot formularul", automatizare: "Toată automatizarea", newsletter: "Doar newsletterul" };
+const PART_NOTE = { formular: "pop-up, mulțumire și email confirmare", automatizare: "toate cele 3 emailuri", newsletter: "draft" };
+function askDownload(slug, view) {
+  const c = CLIENTS.find((x) => x.slug === slug);
+  $("dlgTitle").textContent = "Descarcă · " + c.domain + (view ? " · " + view.name : "");
+  const one = ["formular", "automatizare", "newsletter"].map((k) => [k, fileOf(c, k)]).filter(([, f]) => f);
+  if (view) {
+    // from the preview: just this email, the whole part it belongs to, or everything
+    const part = fileOf(c, view.kind);
+    $("dlgBody").innerHTML =
+      (view.one ? `<button class="dl" data-email="1">${icon("dl")}${view.one}<small>template</small></button>` : "") +
+      (part ? `<button ${view.one ? "" : 'class="dl"'} data-f="${esc(part)}">${icon("dl")}${PART_LABEL[view.kind]}<small>${PART_NOTE[view.kind]}</small></button>` : "") +
+      `<button data-all="1">${icon("dl")}Tot clientul<small>${one.length} fișiere</small></button>`;
+  } else {
+    $("dlgBody").innerHTML = `<button class="dl" data-all="1" autofocus>${icon("dl")}Toate cele ${one.length} fișiere</button>` +
+      one.map(([k, f]) => `<button data-f="${esc(f)}">${icon("dl")}${KIND_LABEL[k]}<small>${esc(f.replace(slug + "-", "").replace(".json", ""))}</small></button>`).join("");
+  }
+  $("dlgBody").querySelectorAll("button").forEach((b) => b.onclick = () => {
+    $("dlg").close();
+    if (b.dataset.email) return downloadEmail(slug, view);
+    b.dataset.all ? downloadAll(slug) : download(slug, b.dataset.f);
+  });
+  $("dlg").showModal();
+  if (view) $("dlg").focus();
+}
+
+// one email or form page on its own, as a NewsMAN template (what "Export / import template" in NewsMAN reads)
+function downloadEmail(slug, view) {
+  const doc = { type: "newsman_template", format: 2, exported_at: Math.floor(Date.now() / 1000), data: view.bee };
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(doc, null, "\t")], { type: "application/json" }));
+  a.download = `${slug}-${tabKey(view.name)}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+
+async function downloadAll(slug) {
+  const c = CLIENTS.find((x) => x.slug === slug);
+  for (const kind of ["formular", "automatizare", "newsletter"]) {
+    const f = fileOf(c, kind);
+    if (!f) continue;
+    await download(slug, f);
+    await sleep(500);
+  }
+}
+
+async function download(slug, file) {
+  try {
+    const blob = await readFile(`clients/${slug}/${file}`, "blob");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = file;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  } catch (e) { alert("Descărcare eșuată: " + e.message); }
+}
+
+async function rescrape(slug) {
+  const c = CLIENTS.find((x) => x.slug === slug);
+  if (!(await checkToken())) return;
+  let o = {};
+  try { o = (await readFile(`clients/${slug}/brand.json`)).options || {}; } catch {}
+  await runJob({ url: c.url, name: "", discount: o.discount_code || "", sender_email: o.sender_email || "",
+    form_type: o.form_type || "popup", site_type: o.site_type || "auto", lang: o.lang || "auto",
+    source: BRANDFETCH ? "brandfetch" : "nzm" });
+}
+
+// =============================================================== preview
+function framed(view, mobile) {
+  const html = BeePreview.render(view.bee).split(PUBLIC_BASE).join(RAW_BASE);
+  const bar = (w) => `<div style="height:14px;border-radius:7px;background:#dedee3;margin:14px 0;width:${w}"></div>`;
+  const fake = ["92%", "76%", "84%", "60%", "88%", "70%"].map(bar).join("");
+  if (view.frame === "popup") {
+    return `<style>html,body{overflow:hidden;height:100%}</style><div style="height:100vh;overflow:hidden;background:#f3f3f5;padding:${mobile ? "24px 18px" : "40px 60px"}">${fake}${fake}${fake}</div>
+      <div style="position:fixed;inset:0;background:rgba(17,17,20,.55);display:flex;align-items:center;justify-content:center;padding:20px">
+        <div style="position:relative;width:${view.width || 620}px;max-width:100%;max-height:94vh;overflow:auto;padding:36px 0 32px;background:${view.bg || "#fff"};border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.35)">
+          <div style="position:absolute;right:14px;top:10px;font:700 22px/1 Arial;color:${view.close || "#000"}">✕</div>${html}</div></div>`;
+  }
+  if (view.frame === "embed") {
+    return `<div style="background:#f3f3f5;min-height:100vh;padding:${mobile ? "20px 12px" : "40px 60px"}">${fake}
+      <div style="background:#fff;border:1px solid #e6e6ea;border-radius:10px;padding:${mobile ? "14px 6px" : "24px"};margin:28px auto;max-width:${(view.width || 600) + 48}px">${html}</div>${fake}</div>`;
+  }
+  return html;
+}
+
+// a link colleagues can open: after signing in, the page opens straight on this client's preview
+function previewLink(slug, tab) { return location.origin + location.pathname + "#preview=" + encodeURIComponent(slug) + (tab ? "/" + tab : ""); }
+const tabKey = (name) => name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+async function copyPreview(btn, slug, tab) {
+  const link = previewLink(slug, tab);
+  try { await navigator.clipboard.writeText(link); }
+  catch { const t = document.createElement("textarea"); t.value = link; document.body.append(t); t.select(); document.execCommand("copy"); t.remove(); }
+  if (btn.classList.contains("done")) return;
+  const was = btn.innerHTML, title = btn.title;
+  btn.classList.add("done");
+  btn.title = "Link copiat";
+  btn.innerHTML = icon("check");
+  setTimeout(() => { btn.classList.remove("done"); btn.innerHTML = was; btn.title = title; }, 1800);
+}
+function openLinkedPreview() {
+  const m = location.hash.match(/^#preview=([a-z0-9-]+)(?:\/([a-z0-9-]+))?$/);
+  if (!m) return;
+  history.replaceState(null, "", location.pathname);
+  if (CLIENTS.some((c) => c.slug === m[1])) preview(m[1], m[2]);
+}
+
+async function preview(slug, openTab) {
+  const c = CLIENTS.find((x) => x.slug === slug);
+  const get = (kind) => { const f = fileOf(c, kind); return f ? readFile(`clients/${slug}/${f}`) : null; };
+  const [form, auto, news] = await Promise.all([get("formular"), get("automatizare"), get("newsletter")]);
+  const views = [];
+  if (form) {
+    const f = form.data.form;
+    const embed = c.form_type === "embed";
+    const meta = { frame: embed ? "embed" : "popup", width: +(f.pages.form.bf_width || 620),
+      close: (f.modal || {}).close_color, bg: (f.modal || {}).background_color };
+    views.push({ kind: "formular", one: embed ? "Doar formularul embed" : "Doar pop-up-ul", name: embed ? "Embed" : "Pop-up", label: "Nume formular", subj: f.form_name, bee: JSON.parse(f.pages.form.form_json), ...meta });
+    if (f.pages.responder) views.push({ kind: "formular", one: "Doar pagina de mulțumire", name: "Mulțumire", label: "Titlu pagină Thank-you", subj: f.pages.responder.page_title, bee: JSON.parse(f.pages.responder.responder_json), ...meta });
+    if (f.template && f.template.confirm_email_json) views.push({ kind: "formular", one: "Doar acest email", name: "Email confirmare", label: "Subiect", subj: f.template.subject, bee: JSON.parse(f.template.confirm_email_json) });
+  }
+  const autoName = (fileOf(c, "automatizare") || "").includes("cos-abandonat") ? "Coș" : "Bun venit";
+  if (auto) Object.values(auto.data.draft_meta.meta).sort((a, b) => a.trigger_id - b.trigger_id)
+    .forEach((d, i) => views.push({ kind: "automatizare", one: "Doar acest email", name: `${autoName} ${i + 1}`, label: "Subiect", subj: d.automation_subject, bee: JSON.parse(d.params.json) }));
+  if (news) views.push({ kind: "newsletter", name: "Newsletter", label: "Subiect / nume draft", subj: c.newsletter_subject || ("Noutăți de la " + c.name), bee: news.data });
+  const tabs = $("tabs");
+  tabs.innerHTML = `<div class="tabscroll">` + views.map((v, i) => `<button class="tab" data-i="${i}">${esc(v.name)}</button>`).join("") +
+    `</div><div class="seg dev" data-name="device"><button type="button" data-v="desktop" class="on">${icon("desktop")}Desktop</button>` +
+    `<button type="button" data-v="mobile">${icon("phone")}Mobil</button></div>` +
+    `<button class="pvlink" id="pvLink" title="Copiază linkul acestei previzualizări">${icon("link")}</button>` +
+    `<button class="dl pvdl" id="pvDl" title="Descarcă fișierele">${icon("dl")}</button>` +
+    `<button class="pvx" onclick="pv.close()" title="Închide">${icon("x")}</button>`;
+  let current = 0;
+  tabs.querySelectorAll(".dev button").forEach((b) => b.onclick = () => {
+    tabs.querySelectorAll(".dev button").forEach((x) => x.classList.toggle("on", x === b));
+    placePill(tabs.querySelector(".dev"));
+    show(current);
+  });
+  placePill(tabs.querySelector(".dev"));
+  let shownNarrow = null;
+  // the window can change size while the preview is open (DevTools phone mode on/off): follow it
+  window.onresize = () => { if ($("pv").open && matchMedia("(max-width: 700px)").matches !== shownNarrow) show(current); };
+  const show = (i) => {
+    current = i;
+    const narrow = matchMedia("(max-width: 700px)").matches;
+    const mobile = tabs.querySelector(".dev button.on").dataset.v === "mobile" || narrow;
+    shownNarrow = narrow;
+    tabs.querySelectorAll(".tab").forEach((b) => b.classList.toggle("on", +b.dataset.i === i));
+    const on = tabs.querySelector(".tab.on"), sc = tabs.querySelector(".tabscroll");
+    if (on && sc && (on.offsetLeft < sc.scrollLeft || on.offsetLeft + on.offsetWidth > sc.scrollLeft + sc.clientWidth))
+      sc.scrollLeft = Math.max(0, on.offsetLeft - 12);
+    // the name NewsMAN shows (form name, thank-you page title, subject) with a button to copy it
+    const v = views[i];
+    $("subj").innerHTML = v.subj ? `<span>${esc(v.label || "Subiect")}:</span><b title="${esc(v.subj)}">${esc(v.subj)}</b>` +
+      `<button type="button" id="subjCopy" title="Copiază">${icon("copy")}</button>` : "";
+    if (v.subj) $("subjCopy").onclick = async (e) => {
+      const btn = e.currentTarget;
+      try { await navigator.clipboard.writeText(v.subj); }
+      catch { const t = document.createElement("textarea"); t.value = v.subj; document.body.append(t); t.select(); document.execCommand("copy"); t.remove(); }
+      btn.innerHTML = icon("check"); btn.title = "Copiat";
+      setTimeout(() => { btn.innerHTML = icon("copy"); btn.title = "Copiază"; }, 1600);
+    };
+    // rendered inside an iframe so the page's own styles do not leak into the preview
+    const frame = document.createElement("iframe");
+    frame.style.cssText = "width:100%;height:100%;border:0;display:block;background:#fff";
+    frame.srcdoc = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;font-family:Arial,sans-serif}</style></head><body>${framed(views[i], mobile)}</body></html>`;
+    if (mobile) {
+      const phone = document.createElement("div");
+      phone.className = "phone";
+      phone.append(frame);
+      $("view").replaceChildren(phone);
+    } else $("view").replaceChildren(frame);
+  };
+  tabs.querySelectorAll(".tab").forEach((b) => b.onclick = () => show(+b.dataset.i));
+  $("pvLink").onclick = () => copyPreview($("pvLink"), slug, tabKey(views[current].name));
+  $("pvDl").onclick = () => askDownload(slug, views[current]);
+  const start = openTab ? views.findIndex((v) => tabKey(v.name) === openTab) : 0;
+  show(Math.max(0, start));
+  $("pv").showModal();
+  $("pv").focus();  // the dialog itself takes focus, so no focus ring on the first tab
+  requestAnimationFrame(() => {
+    placePill(tabs.querySelector(".dev"));
+    // only when the open tab is hidden behind the buttons on the right (narrow screens)
+    const on = tabs.querySelector(".tab.on"), sc = tabs.querySelector(".tabscroll");
+    if (on && sc && (on.offsetLeft < sc.scrollLeft || on.offsetLeft + on.offsetWidth > sc.scrollLeft + sc.clientWidth))
+      sc.scrollLeft = Math.max(0, on.offsetLeft - 12);
+  });  // sizes are known only once the dialog is open
+  // only the email itself scrolls (inside its frame); wheel anywhere else in the dialog or on the backdrop does nothing
+  if (!$("pv").dataset.wheel) { $("pv").addEventListener("wheel", (e) => e.preventDefault(), { passive: false }); $("pv").dataset.wheel = 1; }
+}
+
+// =============================================================== edit
+let EDIT = null;
+const F = (key, label, val, cls = "", type = "text") =>
+  `<div class="${cls}"><label>${label}</label><input name="${key}" type="${type}" value="${esc(val ?? "")}" autocomplete="off"></div>`;
+
+async function edit(slug) {
+  if (!(await checkToken())) return;
+  const b = await readFile(`clients/${slug}/brand.json`);
+  EDIT = { slug, b };
+  $("edTitle").textContent = `${b.name} — editare`;
+  const L = b.links || {}, C = b.colors, ct = b.contact || {}, S = b.socials || {}, O = b.options || {};
+  const menu = [0, 1, 2].map((i) => (L.menu || [])[i] || {});
+  const prods = [0, 1, 2].map((i) => (b.products || [])[i] || {});
+  const sel = (name, cur, opts) => `<select name="${name}">${opts.map(([v, l]) => `<option value="${v}"${cur === v ? " selected" : ""}>${l}</option>`).join("")}</select>`;
+  $("edForm").innerHTML = [
+    `<h4>General</h4>`, F("name", "Nume brand", b.name, "w2"), F("opt.discount_code", "Cod discount", O.discount_code),
+    F("opt.sender_email", "Email expeditor", O.sender_email), F("opt.sender_name", "Nume expeditor", O.sender_name, "w2"),
+    `<div><label>Formular</label>${sel("opt.form_type", O.form_type || "popup", [["popup", "Pop-up"], ["embed", "Embed (fix)"]])}</div>`,
+    `<div><label>Limbă</label>${sel("opt.lang", O.lang || "auto", [["auto", `Automat (${b.lang_detected === "en" ? "English" : "Română"})`], ["ro", "Română"], ["en", "English"]])}</div>`,
+    `<div><label>Tip site</label>${sel("opt.site_type", O.site_type || "auto", [["auto", `Automat (${b.site_type === "ecommerce" ? "e-commerce" : "non-e-commerce"})`], ["ecommerce", "E-commerce"], ["non-ecommerce", "Non-e-commerce"]])}</div>`,
+    `<h4>Texte (gol = textul automat, afișat gri)</h4>`,
+    ...[["hero_title", "Titlu mare", "w4"], ["hero_subtitle", "Subtitlu", "w4"], ["intro", "Text de bun venit", "w4", "area"],
+        ["cta_label", "Text buton principal", "w2"], ["news_title", "Titlu email „Descoperă”", "w2"],
+        ["newsletter_title", "Titlu newsletter (non-e-commerce)", "w2"], ["newsletter_subtitle", "Subtitlu newsletter", "w2"],
+        ["form_title", "Titlu formular pop-up", "w2"], ["form_subtitle", "Subtitlu formular pop-up", "w2"]].map(([k, l, cls, kind]) => {
+      const val = esc((b.texts || {})[k] || ""), ph = esc((b.texts_default || {})[k] || "");
+      return kind === "area"
+        ? `<div class="${cls}"><label>${l}</label><textarea name="txt.${k}" placeholder="${ph}">${val}</textarea></div>`
+        : `<div class="${cls}"><label>${l}</label><input name="txt.${k}" value="${val}" placeholder="${ph}" autocomplete="off"></div>`;
+    }),
+    `<h4>Logo și banner</h4>`,
+    F("logo.url", "Logo (URL PNG/JPG)", (b.logo || {}).url, "w2"), F("logo.display_width", "Lățime logo în email (px)", (b.logo || {}).display_width, "", "number"),
+    `<p class="note w2">Linkul unei imagini publice: de pe site-ul clientului sau din managerul de fișiere NewsMAN.</p>`,
+    F("banner.url", "Banner sub titlu (gol = fără banner)", (b.banner || {}).url, "w2"),
+    `<h4>Culori</h4>`, ...["accent", "dark", "light", "muted"].map((k) =>
+      F("col." + k, { accent: "Accent (butoane)", dark: "Închis (text)", light: "Deschis (fundaluri)", muted: "Text discret" }[k], C[k], "", "color")),
+    `<h4>Contact și social</h4>`, F("ct.phone", "Telefon", ct.phone), F("ct.email", "Email", ct.email),
+    ...["facebook", "instagram", "tiktok", "youtube", "linkedin", "pinterest", "twitter"].map((k) => F("soc." + k, k === "twitter" ? "X / Twitter" : k[0].toUpperCase() + k.slice(1), S[k])),
+    `<h4>Linkuri</h4>`, ...["home", "cart", "terms", "privacy", "contact", "promo"].map((k) =>
+      F("lnk." + k, { home: "Site", cart: "Coș", terms: "Termeni", privacy: "Confidențialitate", contact: "Contact", promo: "Reduceri" }[k], L[k], "w2")),
+    `<h4>Secțiuni (meniu)</h4>`,
+    ...menu.flatMap((m, i) => [F(`menu.${i}.label`, `Secțiune ${i + 1} – text`, m.label), F(`menu.${i}.url`, `Secțiune ${i + 1} – link`, m.url),
+      F(`menu.${i}.image`, `Secțiune ${i + 1} – imagine (URL)`, m.image, "w2")]),
+    `<h4>Produse (e-commerce)</h4>`,
+    ...prods.flatMap((p, i) => [F(`prod.${i}.name`, `Produs ${i + 1} – nume`, p.name), F(`prod.${i}.price`, "Preț", p.price),
+      F(`prod.${i}.url`, "Link", p.url), F(`prod.${i}.image`, "Imagine (URL)", p.source_image || p.image)]),
+  ].join("");
+  $("ed").showModal();
+}
+
+$("edSave").onclick = async () => {
+  const { slug, b } = EDIT;
+  const v = Object.fromEntries([...$("edForm").querySelectorAll("input:not([type=file]), select, textarea")].map((i) => [i.name, i.value.trim()]));
+  $("ed").close();
+  setJob(slug, { state: "run", text: "Se regenerează", pct: 0 });
+  phase(slug, 0, 15, 20);
+  document.getElementById("c-" + slug)?.scrollIntoView({ behavior: "smooth", block: "center" });
+  try {
+    b.name = v.name || b.name;
+    Object.assign(b.options, { discount_code: v["opt.discount_code"], sender_email: v["opt.sender_email"], sender_name: v["opt.sender_name"] || b.name,
+      form_type: v["opt.form_type"] || "popup", site_type: v["opt.site_type"] || "auto", lang: v["opt.lang"] || "auto" });
+    b.texts = Object.fromEntries(Object.entries(v).filter(([k, x]) => k.startsWith("txt.") && x).map(([k, x]) => [k.slice(4), x]));
+    if (v["logo.url"] && v["logo.url"] !== (b.logo || {}).url) {
+      b.logo = { ...(b.logo || { width: 400, height: 120 }), url: v["logo.url"], source_url: v["logo.url"], found_by: "manual", recolored: false };
+    }
+    if (b.logo) {
+      const w = parseInt(v["logo.display_width"]) || b.logo.display_width || Math.min(200, Math.round(70 * b.logo.width / Math.max(1, b.logo.height)));
+      b.logo.display_width = Math.max(40, Math.min(600, w));
+    }
+    if (!v["banner.url"]) b.banner = null;
+    else if (v["banner.url"] !== (b.banner || {}).url) b.banner = { url: v["banner.url"], source_url: v["banner.url"], width: 1200, height: 600 };
+    ["accent", "dark", "light", "muted"].forEach((k) => b.colors[k] = v["col." + k]);
+    b.contact = { ...(b.contact || {}), phone: v["ct.phone"] || null, email: v["ct.email"] || null,
+      phone_href: v["ct.phone"] ? "tel:" + v["ct.phone"].replace(/[^\d+]/g, "") : null };
+    b.socials = {};
+    ["facebook", "instagram", "tiktok", "youtube", "linkedin", "pinterest", "twitter"].forEach((k) => { if (v["soc." + k]) b.socials[k] = v["soc." + k]; });
+    ["home", "cart", "terms", "privacy", "contact", "promo"].forEach((k) => b.links[k] = v["lnk." + k] || (k === "home" ? b.url : null));
+    b.links.menu = [0, 1, 2].map((i) => ({ label: (v[`menu.${i}.label`] || "").toUpperCase(), url: v[`menu.${i}.url`],
+      ...(v[`menu.${i}.image`] ? { image: v[`menu.${i}.image`] } : {}) })).filter((m) => m.label && m.url);
+    b.products = [0, 1, 2].map((i) => ({ name: v[`prod.${i}.name`], price: v[`prod.${i}.price`], url: v[`prod.${i}.url`],
+      image: v[`prod.${i}.image`], source_image: v[`prod.${i}.image`] })).filter((p) => p.name && p.url && p.image)
+      .concat((b.products || []).slice(3));
+
+    const cur = await ghJson(`/contents/docs/clients/${slug}/brand.json?ref=main`);
+    const since = new Date(Date.now() - 60000).toISOString().slice(0, 19) + "Z";
+    const put = await ghJson(`/contents/docs/clients/${slug}/brand.json`, { method: "PUT",
+      body: JSON.stringify({ message: `Editare ${slug}`, content: b64(JSON.stringify(b, null, 2) + "\n"), sha: cur.sha }) });
+    track(slug, { kind: "edit", sha: put.commit.sha, since, name: slug, text: "Se regenerează" });
+    const run = await findRun((r) => r.head_sha === put.commit.sha, since);
+    track(slug, { runId: run.id });
+    const res = await follow(run, [slug]);
+    untrack(slug);
+    if (res.ok) { await load(); setJob(slug, { state: "ok", text: "Finalizat" }); }
+    else setJob(slug, { state: "err", text: "Regenerarea nu a reușit" });
+  } catch (e) { untrack(slug); setJob(slug, { state: "err", text: e.message }); }
+};
+
+// =============================================================== start
+if (CLIENTS.length) render();   // the list kept from last time, shown at once
+checkToken().then((ok) => { if (ok || !PROXY) { load(); resumeJobs(); } });
+// the brand fetch NewsMAN switch shows only once its keys are set in Cloudflare
+// brand fetch NewsMAN is used whenever its keys are set in Cloudflare
+if (PROXY) fetch(PROXY + "/").then((r) => r.json()).then((d) => { BRANDFETCH = !!d.brandfetch; }).catch(() => {});
+</script>
+</body>
+</html>

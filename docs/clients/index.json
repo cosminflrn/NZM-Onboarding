@@ -1,0 +1,108 @@
+[
+ {
+  "slug": "mateiconfgrup-ro",
+  "name": "Matei Conf Grup",
+  "domain": "mateiconfgrup.ro",
+  "url": "https://mateiconfgrup.ro/",
+  "generated_at": "2026-12-11 12:19 UTC",
+  "logo": "https://mateiconfgrup.ro/wp-content/themes/uny/img/mateiconfgrup.png",
+  "logo_color": "#e8192d",
+  "colors": {
+   "accent": "#e8192d",
+   "dark": "#000000",
+   "light": "#fde8ea"
+  },
+  "warnings": [],
+  "products": 6,
+  "site_type": "ecommerce",
+  "form_type": "popup",
+  "lang": "ro",
+  "newsletter_subject": "Bine ai venit în comunitatea Matei Conf Grup!",
+  "brand_source": "nzm",
+  "files": [
+   "mateiconfgrup-ro-automatizare-cos-abandonat.json",
+   "mateiconfgrup-ro-formular-pop-up.json",
+   "mateiconfgrup-ro-newsletter-bun-venit.json"
+  ]
+ },
+ {
+  "slug": "monicadascalu-com",
+  "name": "Monica Dascalu",
+  "domain": "monicadascalu.com",
+  "url": "https://monicadascalu.com/",
+  "generated_at": "2026-12-07 14:40 UTC",
+  "logo": "https://monicadascalu.com/wp-content/uploads/2022/02/Logo-md-2.png",
+  "logo_color": "#eb5f58",
+  "colors": {
+   "accent": "#eb5f58",
+   "dark": "#000000",
+   "light": "#fff0ef"
+  },
+  "warnings": [],
+  "products": 6,
+  "site_type": "non-ecommerce",
+  "form_type": "popup",
+  "lang": "ro",
+  "newsletter_subject": "Noutăți de la Monica Dascalu",
+  "brand_source": "nzm",
+  "files": [
+   "monicadascalu-com-automatizare-bun-venit.json",
+   "monicadascalu-com-formular-pop-up.json",
+   "monicadascalu-com-newsletter-noutati.json"
+  ]
+ },
+ {
+  "slug": "carturesti-ro",
+  "name": "Cărturești",
+  "domain": "carturesti.ro",
+  "url": "https://carturesti.ro/",
+  "generated_at": "2026-12-03 09:23 UTC",
+  "logo": null,
+  "logo_color": "#71984a",
+  "colors": {
+   "accent": "#71984a",
+   "dark": "#000000",
+   "light": "#f1f5ed"
+  },
+  "warnings": [],
+  "products": 6,
+  "site_type": "ecommerce",
+  "form_type": "popup",
+  "lang": "ro",
+  "newsletter_subject": "Bine ai venit în comunitatea Cărturești!",
+  "brand_source": "nzm",
+  "files": [
+   "carturesti-ro-automatizare-cos-abandonat.json",
+   "carturesti-ro-formular-pop-up.json",
+   "carturesti-ro-newsletter-bun-venit.json"
+  ]
+ },
+ {
+  "slug": "yesswimming-ro",
+  "name": "CS YES Swimming",
+  "domain": "yesswimming.ro",
+  "url": "https://yesswimming.ro/",
+  "generated_at": "2026-12-03 08:43 UTC",
+  "logo": "https://yesswimming.ro/img/logo.png",
+  "logo_color": "#fc3030",
+  "colors": {
+   "accent": "#fc3030",
+   "dark": "#25344a",
+   "light": "#ffeaea"
+  },
+  "warnings": [
+   "Brand preluat din brand fetch NewsMAN (logo, culori, banner, linkuri); produsele și meniul din site."
+  ],
+  "products": 0,
+  "site_type": "non-ecommerce",
+  "form_type": "popup",
+  "lang": "ro",
+  "newsletter_subject": "Noutăți de la CS YES Swimming",
+  "brand_source": "brandfetch",
+  "files": [
+   "yesswimming-ro-automatizare-bun-venit.json",
+   "yesswimming-ro-formular-pop-up.json",
+   "yesswimming-ro-newsletter-noutati.json"
+  ]
+ }
+]

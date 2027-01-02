@@ -1,0 +1,166 @@
+{
+  "url": "https://mateiconfgrup.ro/",
+  "domain": "mateiconfgrup.ro",
+  "slug": "mateiconfgrup-ro",
+  "platform": "woocommerce",
+  "name": "Matei Conf Grup",
+  "description": "Proiectam si dezvoltam produse, producem echipamente de protectie personalizate",
+  "contact": {
+    "phone": "+40786 477 556",
+    "phone_href": "tel:+40786477556",
+    "email": "sales@mateiconfgrup.ro"
+  },
+  "socials": {
+    "facebook": "https://www.facebook.com/mateiconfgrup",
+    "instagram": "https://www.instagram.com/mateiconfgrup",
+    "linkedin": "https://www.linkedin.com/company/matei-conf-grup"
+  },
+  "links": {
+    "home": "https://mateiconfgrup.ro/",
+    "cart": "https://mateiconfgrup.ro/cos/",
+    "terms": "https://mateiconfgrup.ro/termeni-si-conditii/",
+    "privacy": "https://mateiconfgrup.ro/politica-de-confidentialitate/",
+    "contact": "https://mateiconfgrup.ro/contact/",
+    "promo": "https://mateiconfgrup.ro/reduceri/",
+    "menu": [
+      {
+        "label": "PROCESUL TEHNOLOGIC",
+        "url": "https://mateiconfgrup.ro/procesul-tehnologic/",
+        "image_from": "home"
+      },
+      {
+        "label": "PORTOFOLIU CLIENȚI",
+        "url": "https://mateiconfgrup.ro/portofoliu-clienti/",
+        "image_from": "home",
+        "desc": "🤝 Parteneriate durabile.",
+        "lead": "Împărtășind obiectivele declarate ale clienților noștri, dezvoltăm împreună relații de parteneriat de tip WIN–WIN , care:"
+      },
+      {
+        "label": "REDUCERI-%",
+        "url": "https://mateiconfgrup.ro/reduceri/",
+        "image_from": "home"
+      }
+    ],
+    "cart_found": true
+  },
+  "logo": {
+    "url": "https://mateiconfgrup.ro/wp-content/themes/uny/img/mateiconfgrup.png",
+    "source_url": "https://mateiconfgrup.ro/wp-content/themes/uny/img/mateiconfgrup.png",
+    "width": 264,
+    "height": 55,
+    "display_width": 200,
+    "found_by": "img",
+    "recolored": false,
+    "light_parts": false
+  },
+  "banner": {
+    "url": "https://mateiconfgrup.ro/wp-content/uploads/2022/06/pantaloni.jpg",
+    "source_url": "https://mateiconfgrup.ro/wp-content/uploads/2022/06/pantaloni.jpg",
+    "width": 1920,
+    "height": 750
+  },
+  "colors": {
+    "accent": "#e8192d",
+    "accent_original": "#e8192d",
+    "accent_text": "#ffffff",
+    "dark": "#000000",
+    "light": "#fde8ea",
+    "muted": "#666666",
+    "candidates": [
+      "#e8192d",
+      "#fbb102",
+      "#ab2e31",
+      "#39599e",
+      "#45afe2",
+      "#00a901"
+    ],
+    "logo_colors": [
+      "#181818",
+      "#e41824",
+      "#9c9c9c",
+      "#6c6c6c",
+      "#848484",
+      "#b4b4b4"
+    ]
+  },
+  "products": [
+    {
+      "name": "CAMASA MANECA SCURTA BARBAT",
+      "url": "https://mateiconfgrup.ro/camasa-maneca-scurta-barbat/",
+      "image": "https://mateiconfgrup.ro/wp-content/uploads/2021/11/Pantaloni-ceremonie-B-2.jpg",
+      "price": "180,00 lei",
+      "source_image": "https://mateiconfgrup.ro/wp-content/uploads/2021/11/Pantaloni-ceremonie-B-2.jpg"
+    },
+    {
+      "name": "TRICOU POLO HARU MANECA SCURTA, DAMA",
+      "url": "https://mateiconfgrup.ro/tricou-polo-haru-maneca-scurta-dama/",
+      "image": "https://mateiconfgrup.ro/wp-content/uploads/2026/01/Tricou-F-1-3-scaled-1.jpg",
+      "price": "150,00 lei",
+      "source_image": "https://mateiconfgrup.ro/wp-content/uploads/2026/01/Tricou-F-1-3-scaled-1.jpg"
+    },
+    {
+      "name": "Pachet promo #4 – „Polar în doi”",
+      "url": "https://mateiconfgrup.ro/pachet-promo-4-polar-in-doi/",
+      "image": "https://mateiconfgrup.ro/wp-content/uploads/2026/02/pachet4.jpg",
+      "price": "560,00 lei",
+      "source_image": "https://mateiconfgrup.ro/wp-content/uploads/2026/02/pachet4.jpg"
+    },
+    {
+      "name": "PANTOFI FOX",
+      "url": "https://mateiconfgrup.ro/pantofi-fox/",
+      "image": "https://mateiconfgrup.ro/wp-content/uploads/2024/01/pantofi0.jpg",
+      "price": "440,00 lei",
+      "source_image": "https://mateiconfgrup.ro/wp-content/uploads/2024/01/pantofi0.jpg"
+    },
+    {
+      "name": "Haina exterioara impermeabila",
+      "url": "https://mateiconfgrup.ro/haina-exterioara-impermeabila/",
+      "image": "https://mateiconfgrup.ro/wp-content/uploads/2026/01/1-1.jpg",
+      "price": "545,00 lei",
+      "source_image": "https://mateiconfgrup.ro/wp-content/uploads/2026/01/1-1.jpg"
+    },
+    {
+      "name": "COMBINEZON MICROPROTECT 2000/ 10,50€",
+      "url": "https://mateiconfgrup.ro/combinezon-microprotect-2000/",
+      "image": "https://mateiconfgrup.ro/wp-content/uploads/2023/04/Captura-de-ecran-din-2023-04-11-la-15.03.18.jpg",
+      "price": "52,00 lei",
+      "source_image": "https://mateiconfgrup.ro/wp-content/uploads/2023/04/Captura-de-ecran-din-2023-04-11-la-15.03.18.jpg"
+    }
+  ],
+  "options": {
+    "discount_code": "",
+    "sender_email": "sales@mateiconfgrup.ro",
+    "sender_name": "Matei Conf Grup",
+    "form_type": "popup",
+    "site_type": "auto",
+    "brand_source": "nzm",
+    "lang": "auto"
+  },
+  "shop_signals": {
+    "prices": 4,
+    "add_to_cart": 0
+  },
+  "site_type": "ecommerce",
+  "lang_detected": "ro",
+  "warnings": [],
+  "fetch_log": [],
+  "generated_at": "2026-12-11 12:19 UTC",
+  "texts_default": {
+    "hero_eyebrow": "Bine ai venit",
+    "hero_title": "Bine ai venit în comunitatea Matei Conf Grup!",
+    "hero_subtitle": "Îți mulțumim că te-ai abonat. Ne bucurăm să te avem alături.",
+    "intro": "La Matei Conf Grup găsești procesul tehnologic și portofoliu clienți.\n\nÎți scriem când apar produse noi sau oferte bune, ca să nu le ratezi.",
+    "cta_label": "Intră în magazin",
+    "products_title": "Am ales câteva produse pentru tine",
+    "cards_title": "Ce găsești la noi",
+    "discount_note": "Aplică-l la finalizarea comenzii.",
+    "form_title": "Abonează-te la newsletter",
+    "form_subtitle": "Fii primul care află noutățile și ofertele Matei Conf Grup.",
+    "news_title": "Descoperă Matei Conf Grup",
+    "news_subtitle": "Iată ce te așteaptă la noi.",
+    "newsletter_title": "Noutăți de la Matei Conf Grup",
+    "newsletter_subtitle": "Iată ce am pregătit pentru tine în perioada aceasta."
+  },
+  "texts": {},
+  "logo_shown": "https://mateiconfgrup.ro/wp-content/themes/uny/img/mateiconfgrup.png"
+}
